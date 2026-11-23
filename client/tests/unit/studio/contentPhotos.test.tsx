@@ -325,3 +325,97 @@ describe('photos from a provider (#2271)', () => {
   })
 })
 
+
+describe('pictures the book already holds', () => {
+  const frame = { x: 0, y: 0, w: 50, h: 50 }
+  const photoEl = (id: string, photoId: number, over: Record<string, unknown> = {}) => ({
+    id, kind: 'photo', frame, photoId, ...over,
+  })
+  const inner = (id: string, elements: unknown[], parked: unknown[] = []) => ({
+    id, role: 'inner', entryId: null, background: null, elements, parked,
+  })
+  const loadUsed = () => useStudioStore.getState().load(normalizeBookDocument({
+    version: 1,
+    title: 'Iceland',
+    page: { preset: 'square-210', pageWidth: 210, pageHeight: 210, bleed: 3, safe: 5 },
+    spreads: [
+      inner('a', [photoEl('e1', 11)]),
+      inner('b', [photoEl('e2', 12), photoEl('e3', 13), photoEl('e5', 12)]),
+      inner('c', [photoEl('e4', 12)], [photoEl('e6', 13)]),
+    ],
+  }))
+  const badge = (photoId: number) => {
+    const img = document.querySelector(`.st-photo-cell img[src*="/photos/${photoId}/"]`)
+    return img?.closest('.st-photo-item')?.querySelector<HTMLElement>('.st-photo-used') ?? null
+  }
+
+  it('shows a plain count on each used picture, and none on one not used', () => {
+    loadUsed()
+    openContent()
+
+    expect(badge(11)?.textContent).toBe('1')
+    expect(badge(12)?.textContent).toBe('3')
+    // Parked in the book still counts.
+    expect(badge(13)?.textContent).toBe('2')
+    expect(badge(14)).toBeNull()
+    // Nothing inside the badge, and no button inside a button.
+    expect(badge(12)?.children).toHaveLength(0)
+    expect(document.querySelectorAll('.st-photo-item button button')).toHaveLength(0)
+  })
+
+  it('labels a single use with its page and several uses with the count', () => {
+    loadUsed()
+    openContent()
+    expect(badge(11)?.getAttribute('aria-label')).toBe('journey.studio.photoUsedOn. journey.studio.photoGoTo')
+    expect(badge(12)?.getAttribute('aria-label')).toBe('journey.studio.photoUsed. journey.studio.photoGoTo')
+    expect(badge(12)?.getAttribute('title')).toBe(badge(12)?.getAttribute('aria-label'))
+  })
+
+  it('goes to the next page that uses it, round the pages, a page used twice counting once', () => {
+    loadUsed()
+    openContent()
+    const twice = badge(12) as HTMLElement
+
+    fireEvent.click(twice)
+    expect(useStudioStore.getState().activeSpread).toBe(1)
+    expect(useStudioStore.getState().selection).toEqual(['e2'])
+
+    fireEvent.click(twice)
+    expect(useStudioStore.getState().activeSpread).toBe(2)
+    expect(useStudioStore.getState().selection).toEqual(['e4'])
+
+    fireEvent.click(twice)
+    expect(useStudioStore.getState().activeSpread).toBe(1)
+  })
+
+  it('goes to the page of a parked picture without selecting anything', () => {
+    loadUsed()
+    useStudioStore.getState().setActiveSpread(0)
+    openContent()
+    fireEvent.click(badge(13) as HTMLElement)
+    expect(useStudioStore.getState().activeSpread).toBe(1)
+    expect(useStudioStore.getState().selection).toEqual(['e3'])
+    fireEvent.click(badge(13) as HTMLElement)
+    expect(useStudioStore.getState().activeSpread).toBe(2)
+    expect(useStudioStore.getState().selection).toEqual([])
+  })
+
+  it('still adds a used picture again from its thumbnail', () => {
+    loadUsed()
+    openContent()
+    const before = (useStudioStore.getState().doc?.spreads[0]?.elements.length ?? 0)
+    fireEvent.click(screen.getAllByLabelText('journey.studio.addToPage')[0] as HTMLElement)
+    expect((useStudioStore.getState().doc?.spreads[0]?.elements.length ?? 0)).toBe(before + 1)
+  })
+
+  it('narrows to the pictures not used yet, and counts them in the menu', () => {
+    loadUsed()
+    openContent()
+    openMenu()
+    expect(screen.getByRole('menuitemradio', { name: /journey\.studio\.filterUnused/ }).textContent).toContain('1')
+    fireEvent.click(screen.getByRole('menuitemradio', { name: /journey\.studio\.filterUnused/ }))
+
+    expect(shown()).toEqual([14])
+    expect(document.querySelectorAll('.st-photo-used')).toHaveLength(0)
+  })
+})

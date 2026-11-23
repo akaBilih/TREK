@@ -151,3 +151,43 @@
 .trek-dash .st-filter-row .st-menu > * {
   flex: none;
 }
+
+/* ----------------- content grid: a picture the book already holds ----------------- */
+/* The cell stays the button it was; the badge is its sibling, so neither sits inside the other. */
+.trek-dash .st-photo-item {
+  position: relative;
+  min-width: 0;
+}
+.trek-dash .st-photo-item > .st-photo-cell {
+  width: 100%;
+  display: block;
+  padding: 0;
+}
+.trek-dash .st-photo-used {
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-end: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--surface) 78%, transparent);
+  color: var(--ink-2);
+  font-size: calc(10px * var(--fs-scale-caption, 1));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+}
+.trek-dash .st-photo-used:hover {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+.trek-dash .st-photo-used:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
