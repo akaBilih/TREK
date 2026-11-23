@@ -106,7 +106,10 @@ export default function StudioShell() {
         )}
 
         <div className="st-body">
+          {/* Keyed by the book: the router reuses this shell when :id changes, and the
+              sidebar's kept scroll and section state must start fresh for another book. */}
           <StudioSidebar
+            key={s.journeyId}
             page={s.page}
             pxPerMm={s.pxPerMm}
             bookView={bookView}
