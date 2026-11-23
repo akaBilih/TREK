@@ -1109,6 +1109,8 @@ const help: TranslationStrings = {
   'help.guide.studio-properties.tip.1': 'Kliknutím se Shiftem vyberete víc prvků a inspektor je pak upravuje společně.',
   'help.guide.studio-properties.tip.2':
     'Pokud upravíte prvek, který umístilo automatické rozvržení, přestane být propojený se záznamem a nebude sledovat jeho další změny.',
+  'help.guide.studio-properties.tip.3':
+    'Při tažení uchopovacího bodu Shift zachová proporce a Alt (Option na Macu) mění velikost od středu; přidržte obě klávesy a platí obojí. Některé správce oken v Linuxu používají Alt a tažení k přesouvání oken: přidržte místo toho Super nebo toto nastavení změňte, případně použijte ikonu zámku mezi Šířkou a Výškou ve Vlastnostech.',
   // studio-format
   'help.guide.studio-format.title': 'Zvolit formát stránky',
   'help.guide.studio-format.goal': 'Než začnete tvořit rozvržení, nastavte tiskový formát knihy.',

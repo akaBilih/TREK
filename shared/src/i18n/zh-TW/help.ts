@@ -952,6 +952,8 @@ const help: TranslationStrings = {
   'help.guide.studio-properties.tip.1': '按住 Shift 點選可以選取多個元素，檢視器會同時編輯它們。',
   'help.guide.studio-properties.tip.2':
     '如果你編輯了自動版面放上去的元素，它就不再與條目連動，之後條目的變更也不會套用到它。',
+  'help.guide.studio-properties.tip.3':
+    '拖曳控點時,Shift 會保持比例,Alt(Mac 上為 Option)會從中心調整大小;同時按住兩者則兩種效果並用。部分 Linux 視窗管理員用 Alt+拖曳來移動視窗:可改按 Super,或變更該設定,也可使用「屬性」中寬度與高度之間的鎖頭圖示。',
   // studio-format
   'help.guide.studio-format.title': '選擇頁面格式',
   'help.guide.studio-format.goal': '在排版之前，先設定相簿的印刷尺寸。',

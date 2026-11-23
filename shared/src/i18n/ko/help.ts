@@ -1027,6 +1027,8 @@ const help: TranslationStrings = {
     'Shift를 누른 채 클릭하면 여러 요소를 선택할 수 있고, 인스펙터에서 한꺼번에 편집해요.',
   'help.guide.studio-properties.tip.2':
     '자동 레이아웃이 배치한 요소를 편집하면 항목과의 연결이 끊겨서, 그 항목을 나중에 바꿔도 따라가지 않아요.',
+  'help.guide.studio-properties.tip.3':
+    '핸들을 끌 때 Shift는 비율을 유지하고 Alt(Mac에서는 Option)는 중심을 기준으로 크기를 바꿉니다. 둘을 함께 누르면 둘 다 적용됩니다. 일부 Linux 창 관리자는 Alt+드래그를 창 이동에 사용합니다. 그럴 때는 대신 Super를 누르거나 그 설정을 바꾸거나, 속성에서 너비와 높이 사이의 자물쇠 아이콘을 사용하세요.',
   // studio-format
   'help.guide.studio-format.title': '페이지 규격 고르기',
   'help.guide.studio-format.goal': '레이아웃을 만들기 전에 책의 인쇄 크기를 정해요.',

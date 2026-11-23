@@ -1126,6 +1126,8 @@ const help: TranslationStrings = {
     'Kliknutím so stlačeným Shift vyberiete viac prvkov. Inšpektor ich potom upravuje spoločne.',
   'help.guide.studio-properties.tip.2':
     'Keď upravíte prvok, ktorý umiestnilo automatické rozloženie, prestane byť prepojený so záznamom a neskoršie zmeny záznamu sa v ňom už neprejavia.',
+  'help.guide.studio-properties.tip.3':
+    'Pri ťahaní úchytu Shift zachová proporcie a Alt (Option na Macu) mení veľkosť od stredu; podržte obe klávesy a platí obe. Niektoré správcovia okien v Linuxe používajú Alt a ťahanie na presúvanie okien: podržte namiesto toho Super alebo toto nastavenie zmeňte, prípadne použite ikonu zámku medzi Šírkou a Výškou vo Vlastnostiach.',
   // studio-format
   'help.guide.studio-format.title': 'Výber formátu strany',
   'help.guide.studio-format.goal': 'Nastavte tlačovú veľkosť knihy skôr, než vytvoríte rozloženie.',

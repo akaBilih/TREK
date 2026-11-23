@@ -384,6 +384,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'الموضع',
   'journey.studio.width': 'العرض',
   'journey.studio.height': 'الارتفاع',
+  'journey.studio.lockRatio': 'قفل النسبة',
   'journey.studio.text': 'النص',
   'journey.studio.typography': 'الخط',
   'journey.studio.leading': 'التباعد',

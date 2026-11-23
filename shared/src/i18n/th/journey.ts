@@ -323,6 +323,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'ตำแหน่ง',
   'journey.studio.width': 'ว',
   'journey.studio.height': 'ฮ',
+  'journey.studio.lockRatio': 'ล็อกอัตราส่วน',
   'journey.studio.text': 'ข้อความ',
   'journey.studio.typography': 'ประเภท',
   'journey.studio.leading': 'เส้น',

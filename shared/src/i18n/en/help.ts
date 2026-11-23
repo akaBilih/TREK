@@ -1351,6 +1351,8 @@ const help: TranslationStrings = {
   'help.guide.studio-properties.tip.1': 'Shift-click selects several elements; the inspector then edits them together.',
   'help.guide.studio-properties.tip.2':
     'If you edit an element that auto layout placed, it is no longer linked to the entry and does not follow later changes to that entry.',
+  'help.guide.studio-properties.tip.3':
+    'While you drag a handle, Shift keeps the proportions and Alt (Option on a Mac) resizes from the centre; hold both to do both. Some Linux window managers use Alt and drag to move windows: hold Super instead or change that setting, or use the lock icon between Width and Height in Properties.',
   'help.guide.studio-properties.result':
     'You cannot select or move a locked element on the page. This protects a finished layout while you work on the other elements.',
   'help.guide.studio-format.title': 'Choose the page format',

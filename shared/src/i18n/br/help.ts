@@ -1143,6 +1143,8 @@ const help: TranslationStrings = {
   'help.guide.studio-properties.tip.1': 'Shift+clique seleciona vários elementos; o inspetor então edita todos juntos.',
   'help.guide.studio-properties.tip.2':
     'Se você editar um elemento posicionado pelo layout automático, ele deixa de estar ligado à entrada e não acompanha mais as mudanças nela.',
+  'help.guide.studio-properties.tip.3':
+    'Ao arrastar uma alça, Shift mantém as proporções e Alt (Option no Mac) redimensiona a partir do centro; segure as duas para fazer as duas coisas. Alguns gerenciadores de janelas do Linux usam Alt e arrastar para mover janelas: segure Super no lugar ou altere essa configuração, ou use o ícone de cadeado entre Largura e Altura em Propriedades.',
   // studio-format
   'help.guide.studio-format.title': 'Escolher o formato da página',
   'help.guide.studio-format.goal': 'Defina o tamanho de impressão do livro antes de montar o layout.',

@@ -150,10 +150,14 @@ A shape, a sticker's colours and the page background take a fill: **Solid**, **G
 | Arrow keys | Move by 1 mm, by 10 mm with Shift |
 | PageUp, PageDown | Previous page, next page (also the arrow buttons beside the zoom controls) |
 | Home, End | First page, last page |
+| Shift while dragging a handle | Keep the proportions |
+| Alt while dragging a handle | Resize from the centre; with Shift as well, from the centre and keeping the proportions. On a Mac this is Option |
 | Delete or Backspace | Remove what is selected and not locked |
 | Escape | Inside a group, back to the whole group |
 
 On a Mac, Ctrl is Cmd, and a laptop without PageUp, PageDown, Home and End has them as Fn+↑ and Fn+↓ (PageUp, PageDown) and Fn+← and Fn+→ (Home, End). The arrow keys alone never change the page. While you type in a field or a text on the page, the keys are the text's.
+
+Some Linux window managers use Alt and drag to move windows, so Alt may not reach Studio there. Hold Super instead or change that window-manager setting. The lock icon between **W** and **H** in **Position** keeps the proportions when you type a size, and is the way to do it on a touch screen.
 
 ## Saving and designing together
 

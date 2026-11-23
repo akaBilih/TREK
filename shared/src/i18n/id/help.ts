@@ -1137,6 +1137,8 @@ const help: TranslationStrings = {
     'Shift + klik memilih beberapa elemen, dan panel properti mengedit semuanya sekaligus.',
   'help.guide.studio-properties.tip.2':
     'Jika kamu mengedit elemen yang ditempatkan oleh auto layout, elemen itu tidak lagi terhubung ke entri dan tidak mengikuti perubahan entri berikutnya.',
+  'help.guide.studio-properties.tip.3':
+    'Saat menyeret pegangan, Shift mempertahankan proporsi dan Alt (Option di Mac) mengubah ukuran dari tengah; tahan keduanya untuk melakukan keduanya. Beberapa pengelola jendela Linux memakai Alt dan seret untuk memindahkan jendela: tahan Super sebagai gantinya atau ubah pengaturan itu, atau gunakan ikon gembok di antara Lebar dan Tinggi di Properti.',
   // studio-format
   'help.guide.studio-format.title': 'Memilih format halaman',
   'help.guide.studio-format.goal': 'Atur ukuran cetak buku sebelum kamu menyusun tata letaknya.',

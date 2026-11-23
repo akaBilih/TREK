@@ -1149,6 +1149,8 @@ const help: TranslationStrings = {
     'Met Shift-klik selecteer je meerdere elementen; in het eigenschappenpaneel bewerk je ze dan samen.',
   'help.guide.studio-properties.tip.2':
     'Bewerk je een element dat de automatische opmaak heeft geplaatst, dan is het niet meer aan de vermelding gekoppeld en volgt het latere wijzigingen in die vermelding niet meer.',
+  'help.guide.studio-properties.tip.3':
+    'Terwijl je een handvat sleept, behoudt Shift de verhoudingen en wijzigt Alt (Option op een Mac) het formaat vanuit het midden; houd beide ingedrukt voor allebei. Sommige Linux-vensterbeheerders gebruiken Alt en slepen om vensters te verplaatsen: houd dan Super ingedrukt of wijzig die instelling, of gebruik het slotje tussen Breedte en Hoogte in Eigenschappen.',
   // studio-format
   'help.guide.studio-format.title': 'Het paginaformaat kiezen',
   'help.guide.studio-format.goal': 'Stel het drukformaat van het boek in voordat je de opmaak bouwt.',

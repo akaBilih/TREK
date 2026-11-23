@@ -326,6 +326,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': '위치',
   'journey.studio.width': '너비',
   'journey.studio.height': '높이',
+  'journey.studio.lockRatio': '비율 잠금',
   'journey.studio.text': '텍스트',
   'journey.studio.typography': '글꼴',
   'journey.studio.leading': '행간',

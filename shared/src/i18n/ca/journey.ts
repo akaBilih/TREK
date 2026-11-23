@@ -344,6 +344,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'Posició',
   'journey.studio.width': 'Am',
   'journey.studio.height': 'Al',
+  'journey.studio.lockRatio': 'Bloca la proporció',
   'journey.studio.text': 'Text', // same-as-en
   'journey.studio.typography': 'Tipus',
   'journey.studio.leading': 'Línia',

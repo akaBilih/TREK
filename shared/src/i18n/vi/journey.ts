@@ -331,6 +331,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'Vị trí',
   'journey.studio.width': 'R',
   'journey.studio.height': 'C',
+  'journey.studio.lockRatio': 'Khóa tỉ lệ',
   'journey.studio.text': 'Văn bản',
   'journey.studio.typography': 'Kiểu chữ',
   'journey.studio.leading': 'Dòng',

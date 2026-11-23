@@ -1136,6 +1136,8 @@ const help: TranslationStrings = {
     'Kliknięcie z wciśniętym Shift zaznacza kilka elementów; inspektor edytuje je wtedy razem.',
   'help.guide.studio-properties.tip.2':
     'Jeśli edytujesz element rozmieszczony przez automatyczny układ, przestaje on być powiązany z wpisem i nie uwzględnia późniejszych zmian tego wpisu.',
+  'help.guide.studio-properties.tip.3':
+    'Podczas przeciągania uchwytu Shift zachowuje proporcje, a Alt (Option na Macu) zmienia rozmiar od środka; przytrzymaj oba, aby zrobić jedno i drugie. Niektóre menedżery okien w Linuksie używają Alt i przeciągania do przesuwania okien: przytrzymaj zamiast tego Super albo zmień to ustawienie, lub użyj ikony kłódki między Szerokością a Wysokością we Właściwościach.',
   // studio-format
   'help.guide.studio-format.title': 'Wybór formatu strony',
   'help.guide.studio-format.goal': 'Ustaw rozmiar druku książki, zanim zbudujesz układ.',

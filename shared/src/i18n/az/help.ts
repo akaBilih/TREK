@@ -1168,6 +1168,8 @@ const help: TranslationStrings = {
     'Shift basılı klikləməklə bir neçə element seçilir, inspektor onları birlikdə redaktə edir.',
   'help.guide.studio-properties.tip.2':
     'Avtomatik tərtibatın yerləşdirdiyi elementi redaktə etsəniz, o, artıq qeydlə bağlı olmur və həmin qeydin sonrakı dəyişikliklərini izləmir.',
+  'help.guide.studio-properties.tip.3':
+    'Tutacağı sürüşdürərkən Shift nisbəti saxlayır, Alt (Mac-də Option) isə ölçünü mərkəzdən dəyişir; ikisini birlikdə basılı saxlasanız, hər ikisi işləyir. Bəzi Linux pəncərə menecerləri pəncərələri daşımaq üçün Alt və sürüşdürməni istifadə edir: əvəzinə Super düyməsini basılı saxlayın və ya bu ayarı dəyişin, yaxud Xüsusiyyətlərdə En ilə Hündürlük arasındakı kilid işarəsindən istifadə edin.',
   // studio-format
   'help.guide.studio-format.title': 'Səhifə formatını seçmək',
   'help.guide.studio-format.goal': 'Tərtibata başlamazdan əvvəl kitabın çap ölçüsünü təyin edin.',

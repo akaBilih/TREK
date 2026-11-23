@@ -82,7 +82,7 @@ export const { context: studioContext, guides: studioGuides } = defineScreen({
     ['studio-text-effects', 'type', 'quick', 2, 1, STUDIO, ['studio-theme', 'studio-properties'], true],
     ['studio-background', 'paintBucket', 'quick', 2, 1, STUDIO, ['studio-theme', 'studio-layouts'], true],
     ['studio-layers', 'layers', 'quick', 2, 2, STUDIO, ['studio-properties', 'studio-stickers'], true],
-    ['studio-properties', 'panelRight', 'guide', 3, 2, STUDIO, ['studio-content', 'studio-layers']],
+    ['studio-properties', 'panelRight', 'guide', 3, 3, STUDIO, ['studio-content', 'studio-layers']],
     ['studio-format', 'filter', 'quick', 2, 2, STUDIO, ['studio-export']],
     ['studio-export', 'upload', 'guide', 3, 2, STUDIO, ['studio-format', 'studio-spread-file']],
     ['studio-spread-file', 'fileInput', 'quick', 2, 1, STUDIO, ['studio-export', 'studio-pages']],

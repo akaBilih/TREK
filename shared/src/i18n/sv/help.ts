@@ -1118,6 +1118,8 @@ const help: TranslationStrings = {
   'help.guide.studio-properties.tip.1': 'Skift-klick markerar flera element. Inspektören redigerar dem då tillsammans.',
   'help.guide.studio-properties.tip.2':
     'Om du redigerar ett element som Auto layout har placerat är det inte längre kopplat till inlägget och följer inte senare ändringar i det inlägget.',
+  'help.guide.studio-properties.tip.3':
+    'När du drar i ett handtag behåller Skift proportionerna och Alt (Option på Mac) ändrar storlek från mitten; håll ned båda för att få båda. Vissa fönsterhanterare i Linux använder Alt och drag för att flytta fönster: håll ned Super i stället eller ändra den inställningen, eller använd låsikonen mellan Bredd och Höjd i Egenskaper.',
   // studio-format
   'help.guide.studio-format.title': 'Välj sidformat',
   'help.guide.studio-format.goal': 'Ställ in bokens tryckstorlek innan du bygger layouten.',
