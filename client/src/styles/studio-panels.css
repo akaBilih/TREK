@@ -224,6 +224,19 @@
 .trek-dash .st-position-row {
   margin-top: 10px;
 }
+/* Width, the ratio lock and height on one line, the lock a touch-sized target between the two fields. */
+.trek-dash .st-size-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.trek-dash .st-ratio-lock {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+}
 .trek-dash .st-position-row.st-row {
   align-items: center;
 }

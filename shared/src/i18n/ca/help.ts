@@ -1125,6 +1125,8 @@ const help: TranslationStrings = {
     'Maj+clic selecciona diversos elements; llavors l’inspector els edita tots junts.',
   'help.guide.studio-properties.tip.2':
     "Si edites un element que ha col·locat la composició automàtica, deixa d'estar vinculat a l'entrada i ja no segueix els canvis que s'hi facin després.",
+  'help.guide.studio-properties.tip.3':
+    'En arrossegar un nanses, Maj manté les proporcions i Alt (Opció al Mac) canvia la mida des del centre; mantén-les totes dues per fer les dues coses. Alguns gestors de finestres de Linux fan servir Alt i arrossegar per moure finestres: mantén Súper en lloc seu o canvia aquest ajust, o fes servir la icona del cadenat entre Amplada i Alçada a Propietats.',
   // studio-format
   'help.guide.studio-format.title': 'Triar el format de pàgina',
   'help.guide.studio-format.goal': "Defineix la mida d'impressió del llibre abans de muntar el disseny.",

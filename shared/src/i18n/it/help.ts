@@ -1120,6 +1120,8 @@ const help: TranslationStrings = {
     'Con Maiusc+clic selezioni più elementi e nel pannello delle proprietà li modifichi insieme.',
   'help.guide.studio-properties.tip.2':
     'Se modifichi un elemento posizionato dal layout automatico, non è più collegato alla voce e non segue le modifiche successive a quella voce.',
+  'help.guide.studio-properties.tip.3':
+    'Mentre trascini una maniglia, Maiusc mantiene le proporzioni e Alt (Opzione su Mac) ridimensiona dal centro; tienili premuti entrambi per fare tutte e due le cose. Alcuni window manager di Linux usano Alt e trascinamento per spostare le finestre: tieni premuto Super oppure cambia quell\'impostazione, o usa l\'icona del lucchetto tra Larghezza e Altezza in Proprietà.',
   // studio-format
   'help.guide.studio-format.title': 'Scegliere il formato di pagina',
   'help.guide.studio-format.goal': 'Imposta il formato di stampa del libro prima di creare il layout.',

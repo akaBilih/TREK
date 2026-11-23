@@ -1133,6 +1133,8 @@ const help: TranslationStrings = {
     'Mit Umschalt und Klick wählst du mehrere Elemente aus. Der Inspektor bearbeitet sie dann gemeinsam.',
   'help.guide.studio-properties.tip.2':
     'Bearbeitest du ein Element, das das automatische Layout platziert hat, ist es nicht mehr mit dem Eintrag verknüpft und übernimmt spätere Änderungen daran nicht mehr.',
+  'help.guide.studio-properties.tip.3':
+    'Beim Ziehen eines Griffs behält Umschalt die Proportionen bei, und Alt (auf dem Mac Wahl) ändert die Größe von der Mitte aus; mit beiden Tasten gilt beides. Manche Linux-Fenstermanager belegen Alt und Ziehen zum Verschieben von Fenstern: halte stattdessen Super gedrückt oder ändere diese Einstellung, oder nutze das Schloss-Symbol zwischen Breite und Höhe in den Eigenschaften.',
   // studio-format
   'help.guide.studio-format.title': 'Seitenformat wählen',
   'help.guide.studio-format.goal': 'Das Druckformat des Buches festlegen, bevor du das Layout erstellst.',

@@ -1041,6 +1041,8 @@ const help: TranslationStrings = {
     'Shift を押しながらクリックすると複数の要素を選択でき、インスペクターでまとめて編集できます。',
   'help.guide.studio-properties.tip.2':
     '自動レイアウトで配置した要素を編集すると、エントリーとのリンクが外れ、そのエントリーのあとの変更が反映されなくなります。',
+  'help.guide.studio-properties.tip.3':
+    'ハンドルをドラッグするとき、Shift で縦横比を保ち、Alt(Mac では Option)で中心を基準にサイズを変えます。両方を押すと両方が働きます。Linux の一部のウィンドウマネージャーは Alt+ドラッグをウィンドウの移動に使います。その場合は代わりに Super を押すか、その設定を変更するか、プロパティの幅と高さの間にある鍵アイコンを使ってください。',
   // studio-format
   'help.guide.studio-format.title': 'ページのサイズを選ぶ',
   'help.guide.studio-format.goal': 'レイアウトを作る前に、本の印刷サイズを決めます。',

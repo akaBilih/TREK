@@ -1085,6 +1085,8 @@ const help: TranslationStrings = {
     'Giữ Shift và bấm để chọn nhiều phần tử; khi đó bảng thuộc tính sẽ chỉnh sửa chúng cùng lúc.',
   'help.guide.studio-properties.tip.2':
     'Nếu bạn sửa một phần tử do bố cục tự động đặt, nó sẽ không còn liên kết với bài viết và không theo các thay đổi sau này của bài đó nữa.',
+  'help.guide.studio-properties.tip.3':
+    'Khi kéo một tay nắm, Shift giữ nguyên tỷ lệ và Alt (Option trên Mac) đổi kích thước từ tâm; giữ cả hai để được cả hai. Một số trình quản lý cửa sổ Linux dùng Alt và kéo để di chuyển cửa sổ: hãy giữ Super thay thế hoặc đổi cài đặt đó, hoặc dùng biểu tượng ổ khóa giữa Chiều rộng và Chiều cao trong Thuộc tính.',
   // studio-format
   'help.guide.studio-format.title': 'Chọn khổ trang',
   'help.guide.studio-format.goal': 'Đặt khổ in của cuốn sách trước khi dàn bố cục.',

@@ -349,6 +349,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'Pozice',
   'journey.studio.width': 'Š',
   'journey.studio.height': 'V',
+  'journey.studio.lockRatio': 'Zamknout poměr',
   'journey.studio.text': 'Text', // same-as-en
   'journey.studio.typography': 'Písmo',
   'journey.studio.leading': 'Řádek',

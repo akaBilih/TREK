@@ -1095,6 +1095,8 @@ const help: TranslationStrings = {
   'help.guide.studio-properties.tip.1': 'Shift-klõpsuga saad valida mitu elementi. Inspektor muudab neid siis korraga.',
   'help.guide.studio-properties.tip.2':
     'Kui muudad automaatse paigutuse lisatud elementi, pole see enam sissekandega seotud ega järgi selle hilisemaid muudatusi.',
+  'help.guide.studio-properties.tip.3':
+    'Käepideme lohistamisel säilitab Shift proportsioonid ja Alt (Macis Option) muudab suurust keskpunktist; hoia mõlemat all, et saada mõlemad. Mõned Linuxi aknahaldurid kasutavad Alt-klahvi ja lohistamist akende liigutamiseks: hoia selle asemel all Super-klahvi või muuda seda seadet, või kasuta Atribuutides laiuse ja kõrguse vahel olevat lukuikooni.',
   // studio-format
   'help.guide.studio-format.title': 'Vali lehevorming',
   'help.guide.studio-format.goal': 'Määra raamatu trükisuurus enne, kui paigutust koostad.',

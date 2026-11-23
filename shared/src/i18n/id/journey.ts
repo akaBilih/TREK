@@ -333,6 +333,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'Posisi',
   'journey.studio.width': 'L',
   'journey.studio.height': 'T',
+  'journey.studio.lockRatio': 'Kunci rasio',
   'journey.studio.text': 'Teks',
   'journey.studio.typography': 'Huruf',
   'journey.studio.leading': 'Baris',

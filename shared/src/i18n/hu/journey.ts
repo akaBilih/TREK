@@ -341,6 +341,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'Pozíció',
   'journey.studio.width': 'Szél.',
   'journey.studio.height': 'Mag.',
+  'journey.studio.lockRatio': 'Arány zárolása',
   'journey.studio.text': 'Szöveg',
   'journey.studio.typography': 'Betű',
   'journey.studio.leading': 'Sorköz',

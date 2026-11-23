@@ -1127,6 +1127,8 @@ const help: TranslationStrings = {
     'Con Mayús + clic seleccionas varios elementos, y el inspector los edita a la vez.',
   'help.guide.studio-properties.tip.2':
     'Si editas un elemento que colocó la maquetación automática, deja de estar vinculado a la entrada y ya no sigue los cambios posteriores de esa entrada.',
+  'help.guide.studio-properties.tip.3':
+    'Al arrastrar un tirador, Mayús mantiene las proporciones y Alt (Opción en Mac) cambia el tamaño desde el centro; mantén ambas para hacer las dos cosas. Algunos gestores de ventanas de Linux usan Alt y arrastrar para mover ventanas: mantén Super en su lugar o cambia ese ajuste, o usa el icono del candado entre Ancho y Alto en Propiedades.',
   // studio-format
   'help.guide.studio-format.title': 'Elegir el formato de página',
   'help.guide.studio-format.goal': 'Define el tamaño de impresión del libro antes de crear la maquetación.',

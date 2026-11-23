@@ -373,6 +373,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'Mövqe',
   'journey.studio.width': 'En',
   'journey.studio.height': 'Hündürlük',
+  'journey.studio.lockRatio': 'Nisbəti kilidlə',
   'journey.studio.text': 'Mətn',
   'journey.studio.typography': 'Şrift',
   'journey.studio.leading': 'Sətirarası',

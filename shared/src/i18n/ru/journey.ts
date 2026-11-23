@@ -360,6 +360,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'Положение',
   'journey.studio.width': 'Ш',
   'journey.studio.height': 'В',
+  'journey.studio.lockRatio': 'Зафиксировать пропорции',
   'journey.studio.text': 'Текст',
   'journey.studio.typography': 'Шрифт',
   'journey.studio.leading': 'Интерлиньяж',

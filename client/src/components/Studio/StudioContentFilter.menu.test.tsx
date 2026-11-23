@@ -33,7 +33,7 @@ const mount = (filter: Parameters<typeof StudioContentFilter>[0]['filter']) =>
       filter={filter}
       setFilter={() => {}}
       admitted={1}
-      pageEntryId={null}
+      pageEntryIds={[]}
       t={t}
       locale="en"
     />

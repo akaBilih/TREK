@@ -344,6 +344,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'מיקום',
   'journey.studio.width': 'ר',
   'journey.studio.height': 'ג',
+  'journey.studio.lockRatio': 'נעילת יחס',
   'journey.studio.text': 'טקסט',
   'journey.studio.typography': 'גופן',
   'journey.studio.leading': 'שורה',

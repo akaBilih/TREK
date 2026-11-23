@@ -1145,6 +1145,8 @@ const help: TranslationStrings = {
     "Maj + clic sélectionne plusieurs éléments, que l'inspecteur modifie alors ensemble.",
   'help.guide.studio-properties.tip.2':
     'Si vous modifiez un élément placé par la mise en page automatique, il n’est plus lié à l’entrée et ne suit plus ses modifications ultérieures.',
+  'help.guide.studio-properties.tip.3':
+    'Quand vous faites glisser une poignée, Maj conserve les proportions et Alt (Option sur Mac) redimensionne depuis le centre ; maintenez les deux pour cumuler. Certains gestionnaires de fenêtres Linux utilisent Alt et glisser pour déplacer les fenêtres : maintenez plutôt Super ou modifiez ce réglage, ou utilisez le cadenas entre Largeur et Hauteur dans Propriétés.',
   // studio-format
   'help.guide.studio-format.title': 'Choisir le format de page',
   'help.guide.studio-format.goal': "Choisir le format d'impression du livre avant de créer la mise en page.",

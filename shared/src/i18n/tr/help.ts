@@ -1103,6 +1103,8 @@ const help: TranslationStrings = {
     'Shift ile tıklamak birden fazla öğe seçer. Denetçi bu durumda hepsini birlikte düzenler.',
   'help.guide.studio-properties.tip.2':
     'Otomatik düzenin yerleştirdiği bir öğeyi düzenlerseniz artık kayıtla bağlantılı olmaz ve o kayıtta sonradan yapılan değişiklikleri izlemez.',
+  'help.guide.studio-properties.tip.3':
+    'Bir tutamacı sürüklerken Shift oranları korur, Alt (Mac\'te Option) merkezden yeniden boyutlandırır; ikisini birden tutarsanız ikisi de geçerli olur. Bazı Linux pencere yöneticileri pencereleri taşımak için Alt ve sürüklemeyi kullanır: bunun yerine Super tuşunu basılı tutun ya da bu ayarı değiştirin veya Özellikler\'de Genişlik ile Yükseklik arasındaki kilit simgesini kullanın.',
   // studio-format
   'help.guide.studio-format.title': 'Sayfa biçimini seçin',
   'help.guide.studio-format.goal': 'Düzeni oluşturmadan önce kitabın baskı boyutunu ayarlayın.',

@@ -347,6 +347,7 @@ const journey: TranslationStrings = {
   'journey.studio.position': 'Θέση',
   'journey.studio.width': 'Π',
   'journey.studio.height': 'Υ',
+  'journey.studio.lockRatio': 'Κλείδωμα αναλογίας',
   'journey.studio.text': 'Κείμενο',
   'journey.studio.typography': 'Γραμματοσειρά',
   'journey.studio.leading': 'Διάστιχο',

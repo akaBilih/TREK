@@ -1132,6 +1132,8 @@ const help: TranslationStrings = {
     'Shift+kattintással több elemet is kijelölhetsz, ilyenkor a tulajdonságpanel egyszerre szerkeszti őket.',
   'help.guide.studio-properties.tip.2':
     'Ha az automatikus elrendezés által elhelyezett elemet szerkesztesz, az már nem kapcsolódik a bejegyzéshez, és nem követi annak későbbi módosításait.',
+  'help.guide.studio-properties.tip.3':
+    'Egy fogópont húzása közben a Shift megtartja az arányokat, az Alt (Macen az Option) pedig a középpontból méretez át; tartsd lenyomva mindkettőt, ha mindkettőt szeretnéd. Egyes Linux ablakkezelők az Alt+húzást az ablakok mozgatására használják: tartsd inkább a Super billentyűt, vagy módosítsd ezt a beállítást, esetleg használd a Tulajdonságokban a Szélesség és a Magasság közötti lakat ikont.',
   // studio-format
   'help.guide.studio-format.title': 'Oldalformátum kiválasztása',
   'help.guide.studio-format.goal': 'Állítsd be a könyv nyomtatási méretét, mielőtt elkészíted az elrendezést.',

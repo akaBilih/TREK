@@ -926,6 +926,8 @@ const help: TranslationStrings = {
   'help.guide.studio-properties.tip.1': '按住 Shift 点击可以选中多个元素，检查器会同时编辑它们。',
   'help.guide.studio-properties.tip.2':
     '如果你编辑了自动布局放置的元素，它就不再与对应的日志关联，之后日志有改动也不会同步到它。',
+  'help.guide.studio-properties.tip.3':
+    '拖动控点时,Shift 保持比例,Alt(Mac 上为 Option)从中心调整大小;同时按住两者则两种效果并用。部分 Linux 窗口管理器用 Alt+拖动来移动窗口:可改按 Super,或更改该设置,也可使用“属性”中宽度与高度之间的锁形图标。',
   // studio-format
   'help.guide.studio-format.title': '选择页面格式',
   'help.guide.studio-format.goal': '在搭建版面之前，先设定这本书的印刷尺寸。',
