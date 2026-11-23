@@ -148,10 +148,12 @@ A shape, a sticker's colours and the page background take a fill: **Solid**, **G
 | Ctrl+Alt+C, Ctrl+Alt+V | Copy style, paste style |
 | Ctrl+], Ctrl+[ | Bring forward, send backward; with Shift to the front or the back |
 | Arrow keys | Move by 1 mm, by 10 mm with Shift |
+| PageUp, PageDown | Previous page, next page (also the arrow buttons beside the zoom controls) |
+| Home, End | First page, last page |
 | Delete or Backspace | Remove what is selected and not locked |
 | Escape | Inside a group, back to the whole group |
 
-On a Mac, Ctrl is Cmd. While you type in a field or a text on the page, the keys are the text's.
+On a Mac, Ctrl is Cmd, and a laptop without PageUp, PageDown, Home and End has them as Fn+↑ and Fn+↓ (PageUp, PageDown) and Fn+← and Fn+→ (Home, End). The arrow keys alone never change the page. While you type in a field or a text on the page, the keys are the text's.
 
 ## Saving and designing together
 

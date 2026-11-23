@@ -24,6 +24,8 @@ import { useStudioStore } from '../../store/studioStore';
  * - Ctrl+] and Ctrl+[: forward and backward, with Shift to the front and back.
  * - Arrows: nudge 1 mm, 10 mm with Shift. Holding one down is one undo step.
  * - Escape inside a group: back to the whole group selected.
+ * - PageUp and PageDown: the previous and the next page, Home and End the first and the last
+ *   (a Mac laptop has them as Fn with the arrows). The arrows stay the nudge's alone.
  *
  * Ctrl is Cmd on a Mac throughout.
  */
@@ -43,6 +45,55 @@ function isTypingTarget(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null;
   if (!el) return false;
   return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable;
+}
+
+/**
+ * Controls whose own keyboard uses Home, End and the page keys (tab strips, menus, lists, trees,
+ * sliders, radio groups, grids). A press from inside one is theirs even when they did not take it.
+ */
+const KEY_OWNERS = [
+  'tablist',
+  'tab',
+  'menu',
+  'menuitem',
+  'menuitemcheckbox',
+  'menuitemradio',
+  'listbox',
+  'option',
+  'tree',
+  'treeitem',
+  'slider',
+  'radiogroup',
+  'radio',
+  'grid',
+  'gridcell',
+]
+  .map((role) => `[role="${role}"]`)
+  .join(',');
+
+function ownsPageKeys(target: EventTarget | null): boolean {
+  const el = target as Element | null;
+  return typeof el?.closest === 'function' && el.closest(KEY_OWNERS) !== null;
+}
+
+/**
+ * The page a bare PageUp, PageDown, Home or End goes to, null when the key is another, the book
+ * is already there, or the key belongs to a control that has the focus. Shift stays the browser's
+ * (it selects), and so does Alt+Arrow (back and forward), which is not used.
+ */
+export function pageStepTarget(e: KeyboardEvent, spreadIndex: number, count: number): number | null {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || ownsPageKeys(e.target)) return null;
+  const to =
+    e.key === 'PageUp'
+      ? spreadIndex - 1
+      : e.key === 'PageDown'
+        ? spreadIndex + 1
+        : e.key === 'Home'
+          ? 0
+          : e.key === 'End'
+            ? count - 1
+            : null;
+  return to !== null && to >= 0 && to < count && to !== spreadIndex ? to : null;
 }
 
 /** Which of the deletable: on the page, selected, unlocked. */
@@ -147,6 +198,13 @@ export function useStudioKeys(opts: { spreadIndex: number; editing: boolean }) {
       if (e.key === 'Escape') {
         // Out of the group first; the Studio page's own Escape sees it was taken.
         if (store.leaveGroup(spreadIndex)) e.preventDefault();
+        return;
+      }
+      const page = pageStepTarget(e, spreadIndex, store.doc?.spreads.length ?? 0);
+      if (page !== null) {
+        // Only a press that moved is taken: at either end the key stays the browser's.
+        e.preventDefault();
+        store.setActiveSpread(page);
         return;
       }
       if (deleteSelection(e, store, spreadIndex, spread)) return;
