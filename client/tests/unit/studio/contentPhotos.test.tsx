@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import type { BookDocument, BookPageSetup } from '@trek/shared'
-import { bookPageSetupSchema, normalizeBookDocument } from '@trek/shared'
-import { fireEvent, render, screen, waitFor, within } from '../../helpers/render'
+import { bookPageSetupSchema, bookTextElementSchema, normalizeBookDocument } from '@trek/shared'
+import { act, fireEvent, render, screen, waitFor, within } from '../../helpers/render'
 import { StudioSidebar, type JourneySource } from '../../../src/components/Studio/StudioSidebar'
 import type { StudioUploader } from '../../../src/components/Studio/studioUpload'
 import { useStudioStore } from '../../../src/store/studioStore'
@@ -190,6 +190,23 @@ describe('the way in from an entry', () => {
   it('offers nothing for a page tied to a day without pictures', () => {
     useStudioStore.getState().load(book(3))
     openContent()
+    expect(screen.queryByText('journey.studio.filterThisPage')).toBeNull()
+  })
+
+  it('follows the page: the chip appears once words of a day are put on a hand-made page, and goes with them', () => {
+    // A page nobody laid out from a day: it points to no entry, so there is no chip.
+    useStudioStore.getState().load(book())
+    openContent()
+    expect(screen.queryByText('journey.studio.filterThisPage')).toBeNull()
+
+    const words = bookTextElementSchema.parse({
+      id: 't-day', kind: 'text', frame: { x: 10, y: 10, w: 80, h: 20 }, text: 'Reykjavik',
+      binding: { source: 'entry.title', entryId: 1 },
+    })
+    act(() => { useStudioStore.getState().addElement(0, words) })
+    expect(screen.getByText('journey.studio.filterThisPage')).toBeInTheDocument()
+
+    act(() => { useStudioStore.getState().removeElements(0, ['t-day']) })
     expect(screen.queryByText('journey.studio.filterThisPage')).toBeNull()
   })
 })

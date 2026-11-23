@@ -1,10 +1,17 @@
 import type { BookPageSetup } from '@trek/shared';
 import { ImagePlus, Upload } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 
 import { useStudioStore } from '../../../store/studioStore';
 import { photoSrc } from '../bookRender';
-import { emptyKeyFor, matchingEntries, matchingPhotos, photosFor, type PhotoFilter } from '../photoFilter';
+import {
+  emptyKeyFor,
+  entriesOnPage,
+  matchingEntries,
+  matchingPhotos,
+  photosFor,
+  type PhotoFilter,
+} from '../photoFilter';
 import { StudioContentFilter } from '../StudioContentFilter';
 import { PanelHead } from '../StudioPanelHead';
 import { StudioSearch } from '../StudioSearch';
@@ -71,6 +78,8 @@ export function StudioContentPanel({
   const active = useStudioStore((s) => s.activeSpread);
   const spread = useStudioStore((s) => s.doc?.spreads[s.activeSpread]);
   const place: DropPlace = { page, single: !!spread && spread.role !== 'inner' };
+  // The entries the page on the sheet is made of, worked out again whenever its content or the journey changes.
+  const pageEntryIds = useMemo(() => entriesOnPage(spread, source), [spread, source]);
 
   const content = useContentUpload({
     filter,
@@ -121,7 +130,7 @@ export function StudioContentPanel({
           filter={filter}
           setFilter={setFilter}
           admitted={admitted.length}
-          pageEntryId={spread?.entryId ?? null}
+          pageEntryIds={pageEntryIds}
           t={t}
           locale={locale}
         />
