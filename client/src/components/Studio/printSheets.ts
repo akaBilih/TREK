@@ -161,7 +161,8 @@ ${singleRule(input)}
   .bx-book { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px 0; }
   .bx-sheet { box-shadow: 0 2px 12px rgba(0,0,0,0.35); }
   @media print {
-    html, body { background: ${PAPER}; }
+    /* Undo the copied app scroll bounds so the printer can paginate the whole book. */
+    html, body { height: auto; overflow: visible; background: ${PAPER}; }
     .bx-book { display: block; gap: 0; padding: 0; }
     .bx-sheet { box-shadow: none; }
     /* Photographs are the point. Without this the browser drops backgrounds
