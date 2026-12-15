@@ -23,6 +23,7 @@
  * standalone PWA. An overlay with a `srcdoc` iframe works everywhere.
  */
 
+import { bakePrintFilters } from './printBake'
 import { loadPrintImages } from './printImages'
 import { whenReady } from './printReady'
 
@@ -226,7 +227,8 @@ ${singleRule(input)}
   overlay.appendChild(card)
   document.body.appendChild(overlay)
 
-  const close = () => { stopFitting(); overlay.remove() }
+  const baked: string[] = []
+  const close = () => { stopFitting(); overlay.remove(); baked.forEach(url => URL.revokeObjectURL(url)) }
   overlay.onclick = e => { if (e.target === overlay) close() }
   header.querySelector<HTMLButtonElement>('#bx-close')!.onclick = close
 
@@ -252,9 +254,12 @@ ${singleRule(input)}
   iframe.addEventListener('load', () => {
     fitPreview()
     const frameDoc = iframe.contentDocument
-    const photos = frameDoc ? loadPrintImages(frameDoc, {
-      onProgress: (done, total) => { save.textContent = `${input.labels.preparing} ${done}/${total}` },
-    }) : Promise.resolve()
+    const progress = (done: number, total: number) => { save.textContent = `${input.labels.preparing} ${done}/${total}` }
+    const photos = frameDoc
+      ? loadPrintImages(frameDoc, { onProgress: progress })
+          .then(() => bakePrintFilters(frameDoc, { onProgress: progress }))
+          .then(({ urls }) => { baked.push(...urls) })
+      : Promise.resolve()
     void photos.then(() => whenReady(iframe)).then(() => {
       save.disabled = false
       save.textContent = input.labels.save
