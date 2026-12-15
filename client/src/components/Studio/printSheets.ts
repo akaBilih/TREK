@@ -164,7 +164,8 @@ ${singleRule(input)}
     /* Undo the copied app scroll bounds so the printer can paginate the whole book. */
     html, body { height: auto; overflow: visible; background: ${PAPER}; }
     .bx-book { display: block; gap: 0; padding: 0; }
-    .bx-sheet { box-shadow: none; }
+    /* A clipped half-spread must not widen the sheet when Chromium fits it to paper. */
+    .bx-sheet { contain: strict; box-shadow: none; }
     /* Photographs are the point. Without this the browser drops backgrounds
        and colour-managed fills to save toner, which is right for a web page
        and wrong for a photo book. */
