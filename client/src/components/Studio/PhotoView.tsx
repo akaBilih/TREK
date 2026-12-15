@@ -2,7 +2,7 @@ import { photoLookOf, type BookFrame, type BookPhotoElement, type BookShapeId, t
 import { useContext, type CSSProperties, type ReactNode } from 'react';
 
 import { fontStack } from './bookFonts';
-import { DeferPrintPhotos, PRINT_SRC_ATTR, photoSrc } from './bookRender';
+import { DeferPrintPhotos, PRINT_BOX_ATTR, PRINT_SRC_ATTR, photoSrc } from './bookRender';
 import { usePaintId } from './paint/usePaintId';
 import { pictureFilter, silhouetteShadows, svgFilterMatrices, zoomPlacement } from './photo/photoLook';
 import { photoClip } from './shapeOutline';
@@ -173,7 +173,12 @@ function Picture({
   const defer = useContext(DeferPrintPhotos) && print;
   const img = (
     <img
-      {...(defer ? { [PRINT_SRC_ATTR]: photoSrc(photoId, big) } : { src: photoSrc(photoId, big) })}
+      {...(defer
+        ? {
+            [PRINT_SRC_ATTR]: photoSrc(photoId, big),
+            [PRINT_BOX_ATTR]: `${round2(el.frame.w * look.zoom)} ${round2(el.frame.h * look.zoom)}`,
+          }
+        : { src: photoSrc(photoId, big) })}
       alt=""
       draggable={false}
       // Lazy on the canvas, where a long book scrolls past; eager in print,

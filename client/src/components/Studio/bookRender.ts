@@ -24,6 +24,9 @@ import { createContext } from 'react'
  */
 export const PRINT_SRC_ATTR = 'data-print-src'
 
+/** The frame a printed photo fills, in millimetres and with its zoom, for the print view to size a baked copy by. */
+export const PRINT_BOX_ATTR = 'data-print-box'
+
 /**
  * Whether the photos drawn below hold their source back for the print view.
  * Only the export's sheets say so: a print-mode page drawn anywhere else (the
