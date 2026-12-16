@@ -23,7 +23,7 @@
  * standalone PWA. An overlay with a `srcdoc` iframe works everywhere.
  */
 
-import { bakePrintFilters } from './printBake'
+import { bakePrintPhotos } from './printBake'
 import { loadPrintImages } from './printImages'
 import { whenReady } from './printReady'
 
@@ -257,7 +257,7 @@ ${singleRule(input)}
     const progress = (done: number, total: number) => { save.textContent = `${input.labels.preparing} ${done}/${total}` }
     const photos = frameDoc
       ? loadPrintImages(frameDoc, { onProgress: progress })
-          .then(() => bakePrintFilters(frameDoc, { onProgress: progress }))
+          .then(() => bakePrintPhotos(frameDoc, { onProgress: progress }))
           .then(({ urls }) => { baked.push(...urls) })
       : Promise.resolve()
     void photos.then(() => whenReady(iframe)).then(() => {

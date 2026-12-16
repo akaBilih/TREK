@@ -6,7 +6,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { PRINT_BOX_ATTR } from './bookRender';
-import { applyMatrices, bakePrintFilters, bakeScale, matricesOf, splitFilter } from './printBake';
+import { applyMatrices, bakePrintPhotos, bakeScale, matricesOf, splitFilter } from './printBake';
 
 const GREY = '0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 1 0';
 
@@ -94,7 +94,7 @@ describe('matricesOf', () => {
   });
 });
 
-describe('bakePrintFilters', () => {
+describe('bakePrintPhotos', () => {
   it('FE-STUDIO-PRINTBAKE-006 swaps a filtered photo for a plain, smaller copy and leaves the rest alone', async () => {
     const create = vi.fn(() => 'blob:baked');
     const revoke = vi.fn();
@@ -103,7 +103,7 @@ describe('bakePrintFilters', () => {
     const fake = fakeCanvas([200, 100, 50, 255]);
     const progress = vi.fn();
 
-    const result = await bakePrintFilters(doc, { createCanvas: fake.make, onProgress: progress });
+    const result = await bakePrintPhotos(doc, { createCanvas: fake.make, onProgress: progress });
 
     expect(result).toEqual({ urls: ['blob:baked'], skipped: 0 });
     expect(img.getAttribute('src')).toBe('blob:baked');
@@ -121,7 +121,7 @@ describe('bakePrintFilters', () => {
     const fake = fakeCanvas([0, 0, 0, 255]);
     // A browser without canvas filters keeps the property at its initial value.
     Object.defineProperty(fake.ctx, 'filter', { get: () => 'none', set: () => undefined });
-    const result = await bakePrintFilters(doc, { createCanvas: fake.make });
+    const result = await bakePrintPhotos(doc, { createCanvas: fake.make });
     expect(result).toEqual({ urls: [], skipped: 1 });
     expect(img.style.filter).toContain('grayscale');
     expect(img.getAttribute('src')).toBeNull();
@@ -133,8 +133,28 @@ describe('bakePrintFilters', () => {
     fake.ctx.getImageData.mockImplementation(() => {
       throw new Error('tainted');
     });
-    const result = await bakePrintFilters(doc, { createCanvas: fake.make });
+    const result = await bakePrintPhotos(doc, { createCanvas: fake.make });
     expect(result).toEqual({ urls: [], skipped: 1 });
     expect(img.style.filter).toContain('f-1');
+  });
+
+  it('FE-STUDIO-PRINTBAKE-009 shrinks a photo with no look when it is larger than its frame prints', async () => {
+    Object.assign(URL, { createObjectURL: () => 'blob:small', revokeObjectURL: vi.fn() });
+    const { doc, img } = printDoc('');
+    const fake = fakeCanvas([10, 20, 30, 255]);
+    const result = await bakePrintPhotos(doc, { createCanvas: fake.make });
+    expect(result).toEqual({ urls: ['blob:small'], skipped: 0 });
+    expect(img.getAttribute('src')).toBe('blob:small');
+    expect(fake.canvas.width).toBeLessThan(6000);
+    // No colour work to do, so the pixels are only read, not written back.
+    expect(fake.ctx.putImageData).not.toHaveBeenCalled();
+  });
+
+  it('FE-STUDIO-PRINTBAKE-010 leaves a photo alone that is already no bigger than its frame needs', async () => {
+    const { doc, img } = printDoc('', '1000 1000');
+    const fake = fakeCanvas([10, 20, 30, 255]);
+    const result = await bakePrintPhotos(doc, { createCanvas: fake.make });
+    expect(result).toEqual({ urls: [], skipped: 0 });
+    expect(img.getAttribute('src')).toBeNull();
   });
 });
