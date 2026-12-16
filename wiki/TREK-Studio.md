@@ -167,6 +167,7 @@ Several people can design the same book at once. Everyone sees the others' point
 
 - **Layout**: **Single pages** (one leaf per sheet, in reading order, what a printer wants) or **Spreads** (two pages at a time, the way the book opens, for reading).
 - **Finishing**: **Crop marks** adds the bleed on every edge and marks where to cut.
+- **Flat shadows** draws the soft shadow of a Shadow or Polaroid frame as stacked flat layers, and drops the shadow of a corner tape. A browser cannot write a blurred shadow into a PDF as vector, so each one becomes a masked image; flat shadows keep the PDF free of them, which print shops that flatten transparency prefer. Off by default.
 
 The note under it says how many sheets at what size you get. **Print view** opens the book in your browser's print view, and **Save as PDF** turns it into a PDF there. The button waits (**Preparing**) until every photo and typeface has loaded, so nothing prints as an empty box or in the wrong font.
 

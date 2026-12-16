@@ -332,6 +332,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'التشطيب',
   'journey.studio.exportMarks': 'علامات القص',
   'journey.studio.exportMarksHint': 'يضيف {bleed} مم من الفيض عند كل حافة ويحدد موضع القص',
+  'journey.studio.exportFlatShadows': 'ظلال مسطّحة',
+  'journey.studio.exportFlatShadowsHint': 'تُرسم الظلال الناعمة كطبقات مسطّحة متراكمة، فلا يحتوي ملف PDF على أقنعة تمويه. تفقد أشرطة الزوايا ظلّها.',
   'journey.studio.exportNote': '{count} ورقة بقياس {width} × {height} مم. يحوّل المتصفح معاينة الطباعة إلى PDF.',
   'journey.studio.exportNote.zero': 'لا توجد أوراق بقياس {width} × {height} مم. يحوّل المتصفح معاينة الطباعة إلى PDF.',
   'journey.studio.exportNote.one': 'ورقة واحدة بقياس {width} × {height} مم. يحوّل المتصفح معاينة الطباعة إلى PDF.',

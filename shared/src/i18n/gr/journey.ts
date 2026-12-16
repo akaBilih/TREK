@@ -313,6 +313,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Φινίρισμα',
   'journey.studio.exportMarks': 'Σημάδια κοπής',
   'journey.studio.exportMarksHint': 'Προσθέτει {bleed} mm μακετών σε κάθε ακμή και σημειώνει πού κόβεται',
+  'journey.studio.exportFlatShadows': 'Επίπεδες σκιές',
+  'journey.studio.exportFlatShadowsHint': 'Οι απαλές σκιές σχεδιάζονται ως στοιβαγμένα επίπεδα στρώματα, ώστε το PDF να μην έχει μάσκες θαμπώματος. Οι ταινίες στις γωνίες χάνουν τη σκιά τους.',
   'journey.studio.exportNote':
     '{count} φύλλα {width} × {height} mm. Ο browser μετατρέπει την προεπισκόπηση εκτύπωσης σε PDF.',
   'journey.studio.exportNote.one':

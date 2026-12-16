@@ -324,6 +324,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Оздоблення',
   'journey.studio.exportMarks': 'Мітки різу',
   'journey.studio.exportMarksHint': 'Додає {bleed} мм вильоту з кожного краю і позначає лінію різу',
+  'journey.studio.exportFlatShadows': 'Пласкі тіні',
+  'journey.studio.exportFlatShadowsHint': 'М’які тіні малюються стосом плоских шарів, тому в PDF немає масок розмиття. Кутові стрічки втрачають тінь.',
   'journey.studio.exportNote':
     '{count} аркуша розміром {width} × {height} мм. Браузер перетворює перегляд друку на PDF.',
   'journey.studio.exportNote.one':

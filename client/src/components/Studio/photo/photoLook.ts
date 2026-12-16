@@ -113,3 +113,20 @@ export function zoomPlacement(
   const shift = (f: number) => round3((-(zoom - 1) * f * 100) / zoom);
   return { size: `${round3(zoom * 100)}%`, transform: `translate(${shift(focalX)}%, ${shift(focalY)}%)` };
 }
+
+/**
+ * Where the layers of a stepped shadow end, in sigmas from the edge of the box:
+ * the twelve quantiles of the bell curve a blur lays along its edge. Twelve
+ * layers of a twelfth of the shadow's strength each add up, at any distance
+ * from the edge, to what the blur would have left there. Fewer show as rings.
+ */
+const SHADOW_STEPS = [1.732, 1.15, 0.812, 0.549, 0.319, 0.105, -0.105, -0.319, -0.549, -0.812, -1.15, -1.732] as const;
+
+/**
+ * A blurred box shadow as flat layers, for a print that cannot carry a blur.
+ * `blur` is the CSS blur radius, whose bell curve has a sigma of half of it.
+ */
+export function steppedShadow(dx: number, dy: number, blur: number, rgb: string, alpha: number): string[] {
+  const each = Math.round((alpha / SHADOW_STEPS.length) * 1e4) / 1e4;
+  return SHADOW_STEPS.map((z) => `${dx}mm ${dy}mm 0 ${round3((z * blur) / 2)}mm rgba(${rgb}, ${each})`);
+}

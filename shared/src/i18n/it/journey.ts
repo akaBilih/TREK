@@ -309,6 +309,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Finitura',
   'journey.studio.exportMarks': 'Segni di taglio',
   'journey.studio.exportMarksHint': 'Aggiunge {bleed} mm di abbondanza su ogni lato e segna dove tagliare',
+  'journey.studio.exportFlatShadows': 'Ombre piatte',
+  'journey.studio.exportFlatShadowsHint': 'Le ombre morbide sono disegnate come livelli piatti sovrapposti, così il PDF non contiene maschere di sfocatura. I nastri agli angoli perdono l’ombra.',
   'journey.studio.exportNote':
     '{count} fogli da {width} × {height} mm. Il browser trasforma l’anteprima di stampa in un PDF.',
   'journey.studio.exportNote.one':

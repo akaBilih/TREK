@@ -323,6 +323,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Wykończenie',
   'journey.studio.exportMarks': 'Znaczniki cięcia',
   'journey.studio.exportMarksHint': 'Dodaje {bleed} mm spadu przy każdej krawędzi i zaznacza, gdzie ciąć',
+  'journey.studio.exportFlatShadows': 'Płaskie cienie',
+  'journey.studio.exportFlatShadowsHint': 'Miękkie cienie są rysowane jako nałożone płaskie warstwy, dzięki czemu PDF nie zawiera masek rozmycia. Taśmy narożne tracą cień.',
   'journey.studio.exportNote': '{count} arkusza {width} × {height} mm. Przeglądarka zamienia podgląd wydruku w PDF.',
   'journey.studio.exportNote.one': '{count} arkusz {width} × {height} mm. Przeglądarka zamienia podgląd wydruku w PDF.',
   'journey.studio.exportNote.few':

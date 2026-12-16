@@ -303,6 +303,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Gia công',
   'journey.studio.exportMarks': 'Dấu cắt',
   'journey.studio.exportMarksHint': 'Thêm {bleed} mm tràn lề ở mỗi cạnh và đánh dấu chỗ cắt',
+  'journey.studio.exportFlatShadows': 'Bóng phẳng',
+  'journey.studio.exportFlatShadowsHint': 'Bóng mềm được vẽ bằng các lớp phẳng xếp chồng, nên PDF không chứa mặt nạ làm mờ. Băng dính ở góc mất bóng.',
   'journey.studio.exportNote': '{count} tờ khổ {width} × {height} mm. Trình duyệt biến bản xem trước thành PDF.',
   'journey.studio.exportOpen': 'Xem trước khi in',
   'journey.studio.exportSave': 'Lưu thành PDF',

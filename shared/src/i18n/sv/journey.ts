@@ -309,6 +309,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Efterbehandling',
   'journey.studio.exportMarks': 'Skärmärken',
   'journey.studio.exportMarksHint': 'Lägger till {bleed} mm utfall på varje kant och märker ut var det ska skäras',
+  'journey.studio.exportFlatShadows': 'Platta skuggor',
+  'journey.studio.exportFlatShadowsHint': 'Mjuka skuggor ritas som staplade platta lager, så PDF:en får inga oskärpemasker. Hörntejpen förlorar sin skugga.',
   'journey.studio.exportNote': '{count} blad på {width} × {height} mm. Webbläsaren gör en PDF av utskriftsvyn.',
   'journey.studio.exportNote.one': '{count} blad på {width} × {height} mm. Webbläsaren gör en PDF av utskriftsvyn.',
   'journey.studio.exportOpen': 'Utskriftsvy',
