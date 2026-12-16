@@ -92,6 +92,13 @@ function LayeredText({ el, frameStyle }: { el: BookTextElement; frameStyle: CSSP
   const hollow = isHollow(el);
   const stroke = outline ? `${outlineStrokeMm(el)}mm` : undefined;
   const reaches = !!(outline || shadow || highlight);
+  /*
+   * With nothing stroked between the band and the letters, the letters can carry
+   * the band themselves. A separate band layer sets its words in transparent
+   * ink, and the print view writes every such run into the PDF as text drawn at
+   * zero opacity, on each page that has a band.
+   */
+  const bandOnFill = !!highlight && !outline && !hollow;
   const layers: ReactNode[] = [];
   if (shadow) {
     const ink = withAlpha(shadow.color, shadow.alpha);
@@ -110,7 +117,7 @@ function LayeredText({ el, frameStyle }: { el: BookTextElement; frameStyle: CSSP
       </div>
     );
   }
-  if (highlight) {
+  if (highlight && !bandOnFill) {
     layers.push(
       <div key="band" aria-hidden style={{ ...type, color: 'transparent' }}>
         <Words el={el} band={withAlpha(highlight.color, highlight.alpha)} />
@@ -134,7 +141,7 @@ function LayeredText({ el, frameStyle }: { el: BookTextElement; frameStyle: CSSP
   }
   layers.push(
     <div key="fill" style={{ ...type, color: letterFill(el) ?? el.color }}>
-      <Words el={el} />
+      <Words el={el} band={bandOnFill ? withAlpha(highlight.color, highlight.alpha) : undefined} />
     </div>
   );
   return <div style={{ ...frameStyle, overflow: reaches ? 'visible' : 'hidden' }}>{layers}</div>;
