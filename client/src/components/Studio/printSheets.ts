@@ -25,6 +25,7 @@
 
 import { bakePrintPhotos } from './printBake'
 import { loadPrintImages } from './printImages'
+import { preparingCount } from './printProgress'
 import { whenReady } from './printReady'
 
 /*
@@ -254,10 +255,10 @@ ${singleRule(input)}
   iframe.addEventListener('load', () => {
     fitPreview()
     const frameDoc = iframe.contentDocument
-    const progress = (done: number, total: number) => { save.textContent = `${input.labels.preparing} ${done}/${total}` }
+    const count = preparingCount((done, total) => { save.textContent = `${input.labels.preparing} ${done}/${total}` })
     const photos = frameDoc
-      ? loadPrintImages(frameDoc, { onProgress: progress })
-          .then(() => bakePrintPhotos(frameDoc, { onProgress: progress }))
+      ? loadPrintImages(frameDoc, { onProgress: count.load })
+          .then(() => bakePrintPhotos(frameDoc, { onProgress: count.bake }))
           .then(({ urls }) => { baked.push(...urls) })
       : Promise.resolve()
     void photos.then(() => whenReady(iframe)).then(() => {
