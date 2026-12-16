@@ -295,7 +295,8 @@ describe('the save button', () => {
       doc.querySelector('image')?.dispatchEvent(new Event('load'))
       iframe.dispatchEvent(new Event('load'))
       await vi.advanceTimersByTimeAsync(0)
-      expect(saveButton().textContent).toBe('Preparing 1/1')
+      // One count for loading and baking: until the baking pass is known, the total is twice the photos.
+      expect(saveButton().textContent).toBe('Preparing 1/2')
       expect(saveButton().disabled).toBe(true)
 
       await vi.advanceTimersByTimeAsync(8_000)
