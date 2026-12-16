@@ -27,6 +27,16 @@ const text = (over: Record<string, unknown> = {}): BookTextElement =>
 const frameStyle = { position: 'absolute' as const, width: '100mm', height: '40mm' };
 
 describe('a text that still wraps', () => {
+  it('draws a band on the letters themselves, with no transparent copy for the printer to write out', () => {
+    const el = text({ highlight: { color: '#f3e7cf', padX: 1, padY: 0.5, radius: 0 } });
+    const { container } = render(<TextEffectsView el={el} frameStyle={frameStyle} big={false} />);
+    const layers = Array.from((container.firstElementChild as HTMLElement).children) as HTMLElement[];
+    expect(layers).toHaveLength(1);
+    expect(layers[0].textContent).toBe('Lisbon');
+    expect(layers[0].querySelector('span')?.style.background).toContain('rgb(243, 231, 207)');
+    expect(container.innerHTML).not.toContain('transparent');
+  });
+
   it('stacks a shadow, a band, an outline and the fill, laid out alike', () => {
     const el = text({
       outline: { color: '#ffffff', width: 0.5 },
