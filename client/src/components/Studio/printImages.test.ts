@@ -84,3 +84,33 @@ describe('loadPrintImages', () => {
     await expect(loadPrintImages(doc)).resolves.toBeUndefined();
   });
 });
+
+describe('photos outside their sheet', () => {
+  /** A print document with a sheet and photos at the given horizontal positions, 100 px wide each. */
+  function sheetDoc(lefts: number[]) {
+    const doc = document.implementation.createHTMLDocument('print');
+    doc.body.innerHTML = `<div class="bx-sheet">${lefts
+      .map((_, i) => `<img ${PRINT_SRC_ATTR}="/api/photos/${i}/original">`)
+      .join('')}</div>`;
+    const sheet = doc.querySelector('.bx-sheet') as HTMLElement;
+    sheet.getBoundingClientRect = () =>
+      ({ left: 0, right: 200, top: 0, bottom: 200, width: 200, height: 200 }) as DOMRect;
+    const imgs = Array.from(doc.images);
+    imgs.forEach((img, i) => {
+      img.getBoundingClientRect = () =>
+        ({ left: lefts[i], right: lefts[i] + 100, top: 0, bottom: 100, width: 100, height: 100 }) as DOMRect;
+    });
+    return { doc, imgs };
+  }
+
+  it('FE-STUDIO-PRINTIMG-005 does not fetch a photo that sits wholly off its sheet', async () => {
+    const { doc, imgs } = sheetDoc([20, 250, 150]);
+    const { requests } = answer(imgs);
+    const progress: Array<[number, number]> = [];
+    await loadPrintImages(doc, { onProgress: (d, t) => progress.push([d, t]) });
+    // The first is on the sheet and the third straddles its edge; the second is wholly outside.
+    expect(requests.sort()).toEqual(['/api/photos/0/original', '/api/photos/2/original']);
+    expect(imgs[1].getAttribute(PRINT_SRC_ATTR)).not.toBeNull();
+    expect(progress[progress.length - 1]).toEqual([2, 2]);
+  });
+});
