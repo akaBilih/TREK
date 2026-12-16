@@ -161,6 +161,7 @@ function Picture({
   big,
   print,
   filterId,
+  printBox,
 }: {
   el: BookPhotoElement;
   photoId: number;
@@ -168,6 +169,8 @@ function Picture({
   big: boolean;
   print: boolean;
   filterId: string | null;
+  /** Width and height of the box the picture fills in mm, then its zoom and focal point, for the print view to bake the crop by. */
+  printBox: string;
 }) {
   const zoom = zoomPlacement(look.zoom, el.focalX, el.focalY);
   const defer = useContext(DeferPrintPhotos) && print;
@@ -176,7 +179,7 @@ function Picture({
       {...(defer
         ? {
             [PRINT_SRC_ATTR]: photoSrc(photoId, big),
-            [PRINT_BOX_ATTR]: `${round2(el.frame.w * look.zoom)} ${round2(el.frame.h * look.zoom)}`,
+            [PRINT_BOX_ATTR]: printBox,
           }
         : { src: photoSrc(photoId, big) })}
       alt=""
@@ -333,7 +336,15 @@ export function PhotoView({
       {el.photoId == null ? (
         <Hatch clipped={clipped} label={roomy && dropLabel} labelSize={labelSize} />
       ) : (
-        <Picture el={el} photoId={el.photoId} look={look} big={big} print={print} filterId={filterId} />
+        <Picture
+          el={el}
+          photoId={el.photoId}
+          look={look}
+          big={big}
+          print={print}
+          filterId={filterId}
+          printBox={`${round2(el.frame.w - pad * 2)} ${round2(el.frame.h - pad - (bottom || pad))} ${look.zoom} ${el.focalX} ${el.focalY}`}
+        />
       )}
       {!empty && (
         <BorderBand
