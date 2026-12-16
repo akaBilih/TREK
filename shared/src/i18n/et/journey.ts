@@ -311,6 +311,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Viimistlus',
   'journey.studio.exportMarks': 'Lõikemärgid',
   'journey.studio.exportMarksHint': 'Lisab igale servale {bleed} mm lõikevaru ja märgib lõikekohad',
+  'journey.studio.exportFlatShadows': 'Lamedad varjud',
+  'journey.studio.exportFlatShadowsHint': 'Pehmed varjud joonistatakse virnastatud lamedate kihtidena, nii et PDF-is pole hägususmaske. Nurgateibid kaotavad varju.',
   'journey.studio.exportNote': '{count} lehte mõõdus {width} × {height} mm. Brauser muudab prindivaate PDF-iks.',
   'journey.studio.exportNote.one': '{count} leht mõõdus {width} × {height} mm. Brauser muudab prindivaate PDF-iks.',
   'journey.studio.exportOpen': 'Prindivaade',

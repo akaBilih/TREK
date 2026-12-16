@@ -294,6 +294,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': '后期',
   'journey.studio.exportMarks': '裁切标记',
   'journey.studio.exportMarksHint': '每条边加 {bleed} 毫米出血，并标出裁切位置',
+  'journey.studio.exportFlatShadows': '平面阴影',
+  'journey.studio.exportFlatShadowsHint': '柔和阴影改用叠加的平面图层绘制，PDF 中不会出现模糊蒙版。角上的胶带不再有阴影。',
   'journey.studio.exportNote': '共 {count} 张，尺寸 {width} × {height} 毫米。浏览器会把打印视图转成 PDF。',
   'journey.studio.exportOpen': '打印视图',
   'journey.studio.exportSave': '另存为 PDF',

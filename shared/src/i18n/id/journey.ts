@@ -300,6 +300,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Penyelesaian',
   'journey.studio.exportMarks': 'Tanda potong',
   'journey.studio.exportMarksHint': 'Menambahkan bleed {bleed} mm di setiap tepi dan menandai tempat pemotongan',
+  'journey.studio.exportFlatShadows': 'Bayangan datar',
+  'journey.studio.exportFlatShadowsHint': 'Bayangan lembut digambar sebagai lapisan datar bertumpuk, sehingga PDF tidak memuat mask blur. Pita sudut kehilangan bayangannya.',
   'journey.studio.exportNote':
     '{count} lembar berukuran {width} × {height} mm. Peramban mengubah tampilan cetak menjadi PDF.',
   'journey.studio.exportOpen': 'Tampilan cetak',

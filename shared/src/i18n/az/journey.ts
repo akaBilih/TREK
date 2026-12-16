@@ -336,6 +336,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Son işləmə',
   'journey.studio.exportMarks': 'Kəsim nişanları',
   'journey.studio.exportMarksHint': 'Hər kənara {bleed} mm daşma payı əlavə edir və kəsiləcək yerləri işarələyir',
+  'journey.studio.exportFlatShadows': 'Düz kölgələr',
+  'journey.studio.exportFlatShadowsHint': 'Yumşaq kölgələr üst-üstə yığılmış düz qatlar kimi çəkilir, beləliklə PDF-də bulanıqlıq maskaları olmur. Künc lentləri kölgələrini itirir.',
   'journey.studio.exportNote':
     '{width} × {height} mm ölçüdə {count} vərəq. Brauzeriniz çap görünüşünü PDF-ə çevirəcək.',
   'journey.studio.exportNote.one':

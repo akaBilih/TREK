@@ -311,6 +311,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Acabado',
   'journey.studio.exportMarks': 'Marcas de corte',
   'journey.studio.exportMarksHint': 'Añade {bleed} mm de sangrado en cada borde y marca dónde cortar',
+  'journey.studio.exportFlatShadows': 'Sombras planas',
+  'journey.studio.exportFlatShadowsHint': 'Las sombras suaves se dibujan en capas planas apiladas, así que el PDF no lleva máscaras de desenfoque. Las cintas de esquina pierden su sombra.',
   'journey.studio.exportNote':
     '{count} hojas de {width} × {height} mm. El navegador convierte la vista de impresión en un PDF.',
   'journey.studio.exportNote.one':

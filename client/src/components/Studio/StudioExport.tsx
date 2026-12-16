@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { LayoutGrid, SlidersHorizontal, BookOpen, FileText, Printer, Scissors } from 'lucide-react'
+import { LayoutGrid, SlidersHorizontal, BookOpen, FileText, Layers, Printer, Scissors } from 'lucide-react'
 import { DialogButton, DialogFooter, DialogHeader, DialogSection, DialogShell, DialogTile, FooterSpacer, NEUTRAL_TINT, fs } from '../shared/DialogShell'
 import type { BookDocument } from '@trek/shared'
 import { BookSheetsView } from './BookSheetsView'
@@ -37,6 +37,7 @@ export function StudioExport({
 }) {
   const [mode, setMode] = useState<SheetMode>('pages')
   const [marks, setMarks] = useState(true)
+  const [flatShadows, setFlatShadows] = useState(false)
   /** Set once the user has asked for it — this is what triggers the render. */
   const [building, setBuilding] = useState(false)
   const stage = useRef<HTMLDivElement>(null)
@@ -140,6 +141,7 @@ export function StudioExport({
 
         <DialogSection icon={SlidersHorizontal} label={t('journey.studio.exportFinishing')}>
           <Option icon={Scissors} name={t('journey.studio.exportMarks')} hint={t('journey.studio.exportMarksHint', { bleed: doc.page.bleed })} on={marks} onClick={() => setMarks(!marks)} />
+          <Option icon={Layers} name={t('journey.studio.exportFlatShadows')} hint={t('journey.studio.exportFlatShadowsHint')} on={flatShadows} onClick={() => setFlatShadows(!flatShadows)} />
         </DialogSection>
 
         <p className="m-0 text-content-muted" style={fs(12, 'body')}>
@@ -166,7 +168,7 @@ export function StudioExport({
           aria-hidden="true"
           style={{ position: 'fixed', left: '-20000mm', top: 0, pointerEvents: 'none' }}
         >
-          <BookSheetsView doc={doc} mode={mode} marks={marks} />
+          <BookSheetsView doc={doc} mode={mode} marks={marks} flatShadows={flatShadows} />
         </div>
       )}
     </>

@@ -312,6 +312,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Afwerking',
   'journey.studio.exportMarks': 'Snijtekens',
   'journey.studio.exportMarksHint': 'Voegt {bleed} mm afloop toe aan elke rand en markeert waar gesneden wordt',
+  'journey.studio.exportFlatShadows': 'Vlakke schaduwen',
+  'journey.studio.exportFlatShadowsHint': 'Zachte schaduwen worden als gestapelde vlakke lagen getekend, zodat de pdf geen vervagingsmaskers bevat. Hoekstrips verliezen hun schaduw.',
   'journey.studio.exportNote':
     '{count} bladen van {width} × {height} mm. De browser maakt van de afdrukweergave een PDF.',
   'journey.studio.exportNote.one':

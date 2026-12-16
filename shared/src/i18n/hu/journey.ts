@@ -310,6 +310,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Kikészítés',
   'journey.studio.exportMarks': 'Vágójelek',
   'journey.studio.exportMarksHint': 'Minden élhez {bleed} mm kifutót ad, és megjelöli a vágás helyét',
+  'journey.studio.exportFlatShadows': 'Lapos árnyékok',
+  'journey.studio.exportFlatShadowsHint': 'A lágy árnyékokat egymásra rétegzett lapos rétegekként rajzolja, így a PDF nem tartalmaz elmosási maszkokat. A sarokszalagok elveszítik az árnyékukat.',
   'journey.studio.exportNote': '{count} ív, {width} × {height} mm. A böngésző PDF-et készít a nyomtatási nézetből.',
   'journey.studio.exportNote.one': '{count} ív, {width} × {height} mm. A böngésző PDF-et készít a nyomtatási nézetből.',
   'journey.studio.exportOpen': 'Nyomtatási nézet',

@@ -34,6 +34,14 @@ export const PRINT_BOX_ATTR = 'data-print-box'
  */
 export const DeferPrintPhotos = createContext(false)
 
+/**
+ * Whether the export draws its soft shadows as stacked flat layers. A blurred
+ * shadow cannot be written into a PDF as vector, so the browser makes a grey
+ * image of it for every shadow and paints through that as a mask; the flat
+ * layers need none. Only the export's sheets can ask for it.
+ */
+export const FlatPrintShadows = createContext(false)
+
 export function photoSrc(photoId: number, big: boolean): string {
   return `/api/photos/${photoId}/${big ? 'original' : 'thumbnail'}`
 }

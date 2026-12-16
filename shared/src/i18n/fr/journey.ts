@@ -311,6 +311,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Façonnage',
   'journey.studio.exportMarks': 'Traits de coupe',
   'journey.studio.exportMarksHint': 'Ajoute {bleed} mm de fond perdu sur chaque bord et indique où couper',
+  'journey.studio.exportFlatShadows': 'Ombres plates',
+  'journey.studio.exportFlatShadowsHint': 'Les ombres douces sont dessinées en couches plates superposées, le PDF ne contient donc aucun masque de flou. Les adhésifs d’angle perdent leur ombre.',
   'journey.studio.exportNote': '{count} feuillets de {width} × {height} mm. Le navigateur transforme l’aperçu en PDF.',
   'journey.studio.exportNote.one':
     '{count} feuillet de {width} × {height} mm. Le navigateur transforme l’aperçu en PDF.',

@@ -309,6 +309,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Son işlem',
   'journey.studio.exportMarks': 'Kesim işaretleri',
   'journey.studio.exportMarksHint': 'Her kenara {bleed} mm taşma payı ekler ve nereden kesileceğini işaretler',
+  'journey.studio.exportFlatShadows': 'Düz gölgeler',
+  'journey.studio.exportFlatShadowsHint': 'Yumuşak gölgeler üst üste dizilmiş düz katmanlar olarak çizilir, böylece PDF’de bulanıklık maskesi olmaz. Köşe bantları gölgelerini kaybeder.',
   'journey.studio.exportNote':
     '{width} × {height} mm ölçüsünde {count} yaprak. Tarayıcı yazdırma görünümünü PDF’e çevirir.',
   'journey.studio.exportNote.one':

@@ -294,6 +294,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'จบ',
   'journey.studio.exportMarks': 'เครื่องหมายครอบตัด',
   'journey.studio.exportMarksHint': 'เพิ่มระยะตัดตก {bleed} มม. ทุกขอบ และแสดงเครื่องหมายตัด',
+  'journey.studio.exportFlatShadows': 'เงาแบบแบน',
+  'journey.studio.exportFlatShadowsHint': 'เงานุ่มจะถูกวาดเป็นชั้นแบนซ้อนกัน PDF จึงไม่มีมาสก์เบลอ เทปที่มุมจะไม่มีเงา',
   'journey.studio.exportNote': '{count} แผ่น ขนาด {width} × {height} มม. เบราว์เซอร์ของคุณจะแปลงมุมมองการพิมพ์เป็น PDF',
   'journey.studio.exportOpen': 'มุมมองการพิมพ์',
   'journey.studio.exportSave': 'บันทึกเป็น PDF',

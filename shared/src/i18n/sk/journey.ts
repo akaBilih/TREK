@@ -319,6 +319,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Spracovanie',
   'journey.studio.exportMarks': 'Orezové značky',
   'journey.studio.exportMarksHint': 'Pridá {bleed} mm spadávky na každú hranu a označí, kde sa reže',
+  'journey.studio.exportFlatShadows': 'Ploché tiene',
+  'journey.studio.exportFlatShadowsHint': 'Mäkké tiene sa kreslia ako naskladané ploché vrstvy, takže PDF neobsahuje masky rozmazania. Rohové pásky o tieň prídu.',
   'journey.studio.exportNote':
     '{count} hárkov vo formáte {width} × {height} mm. Prehliadač z náhľadu tlače vytvorí PDF.',
   'journey.studio.exportNote.one':

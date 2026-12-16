@@ -309,6 +309,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Finishing',
   'journey.studio.exportMarks': 'Crop marks',
   'journey.studio.exportMarksHint': 'Adds {bleed} mm of bleed on every edge and marks where to cut',
+  'journey.studio.exportFlatShadows': 'Flat shadows',
+  'journey.studio.exportFlatShadowsHint': 'Soft shadows are drawn as stacked flat layers, so the PDF has no blur masks. Tape corners lose their shadow.',
   'journey.studio.exportNote': '{count} sheets at {width} × {height} mm. Your browser turns the print view into a PDF.',
   'journey.studio.exportNote.one':
     '{count} sheet at {width} × {height} mm. Your browser turns the print view into a PDF.',

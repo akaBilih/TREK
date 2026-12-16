@@ -312,6 +312,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Verarbeitung',
   'journey.studio.exportMarks': 'Beschnittmarken',
   'journey.studio.exportMarksHint': 'Legt {bleed} mm Anschnitt an jede Kante und markiert, wo geschnitten wird',
+  'journey.studio.exportFlatShadows': 'Flache Schatten',
+  'journey.studio.exportFlatShadowsHint': 'Weiche Schatten werden als gestapelte flache Ebenen gezeichnet, damit das PDF keine Unschärfemasken enthält. Eckklebestreifen verlieren ihren Schatten.',
   'journey.studio.exportNote':
     '{count} Blätter mit {width} × {height} mm. Der Browser macht aus der Druckansicht ein PDF.',
   'journey.studio.exportNote.one':

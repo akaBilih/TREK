@@ -315,6 +315,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'גימור',
   'journey.studio.exportMarks': 'סימני חיתוך',
   'journey.studio.exportMarksHint': 'מוסיף {bleed} מ״מ גלישה בכל צד ומסמן היכן לחתוך',
+  'journey.studio.exportFlatShadows': 'צללים שטוחים',
+  'journey.studio.exportFlatShadowsHint': 'צללים רכים מצוירים כשכבות שטוחות מוערמות, כך שב-PDF אין מסכות טשטוש. לסרטי הפינות אין יותר צל.',
   'journey.studio.exportNote': '{count} גיליונות בגודל {width} × {height} מ״מ. הדפדפן הופך את תצוגת ההדפסה ל-PDF.',
   'journey.studio.exportNote.one': 'גיליון אחד בגודל {width} × {height} מ״מ. הדפדפן הופך את תצוגת ההדפסה ל-PDF.',
   'journey.studio.exportNote.two': '{count} גיליונות בגודל {width} × {height} מ״מ. הדפדפן הופך את תצוגת ההדפסה ל-PDF.',

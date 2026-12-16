@@ -310,6 +310,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Acabat',
   'journey.studio.exportMarks': 'Marques de tall',
   'journey.studio.exportMarksHint': 'Afegeix {bleed} mm de sagnat a cada vora i marca on s’ha de tallar',
+  'journey.studio.exportFlatShadows': 'Ombres planes',
+  'journey.studio.exportFlatShadowsHint': 'Les ombres suaus es dibuixen en capes planes apilades, així el PDF no porta màscares de desenfocament. Les cintes de cantonada perden l’ombra.',
   'journey.studio.exportNote':
     '{count} fulls de {width} × {height} mm. El navegador converteix la vista d’impressió en un PDF.',
   'journey.studio.exportNote.one':
