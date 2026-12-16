@@ -301,6 +301,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': '仕上げ',
   'journey.studio.exportMarks': 'トンボ',
   'journey.studio.exportMarksHint': '各辺に{bleed}mmの塗り足しを付け、断裁位置を示します',
+  'journey.studio.exportFlatShadows': 'フラットな影',
+  'journey.studio.exportFlatShadowsHint': 'やわらかい影を平らなレイヤーの重ねで描くため、PDFにぼかしマスクが含まれません。角のテープは影がなくなります。',
   'journey.studio.exportNote': '{width}×{height}mmの用紙{count}枚。印刷ビューはブラウザがPDFにします。',
   'journey.studio.exportOpen': '印刷ビュー',
   'journey.studio.exportSave': 'PDFとして保存',

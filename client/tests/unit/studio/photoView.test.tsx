@@ -2,6 +2,7 @@ import type { BookElement, BookPageSetup, BookSpread } from '@trek/shared';
 import { bookPageSetupSchema } from '@trek/shared';
 import { describe, expect, it } from 'vitest';
 
+import { FlatPrintShadows } from '../../../src/components/Studio/bookRender';
 import { SpreadView } from '../../../src/components/Studio/SpreadView';
 import { render } from '../../helpers/render';
 
@@ -164,5 +165,35 @@ describe('the photo look on the page', () => {
     expect([...container.querySelectorAll('path')].some((p) => p.getAttribute('fill') === 'none')).toBe(false);
     const { container: printed } = draw([photo({ photoId: null, ...look })], true);
     expect(printed.querySelector('[style*="left: 10mm"]')).toBeNull();
+  });
+});
+
+describe('soft shadows in the printed book', () => {
+  const BLUR = '0 1.2mm 3mm rgba(0,0,0,.22)';
+  const drawShadowed = (frameStyle: string, print: boolean, flat: boolean) =>
+    render(
+      <FlatPrintShadows.Provider value={flat}>
+        <SpreadView spread={spread([photo({ frameStyle })])} page={page} print={print} />
+      </FlatPrintShadows.Provider>
+    ).container.innerHTML;
+
+  it('FE-STUDIO-PHOTO-020: keeps the blur on a page unless the export asks for flat shadows', () => {
+    expect(drawShadowed('polaroid', true, false)).toContain(BLUR);
+    expect(drawShadowed('polaroid', false, false)).toContain(BLUR);
+  });
+
+  it('FE-STUDIO-PHOTO-021: draws the shadow as flat layers in the export when it is asked to', () => {
+    const html = drawShadowed('polaroid', true, true);
+    expect(html).not.toContain(BLUR);
+    expect(html.match(/rgba\(0, 0, 0, 0\.0183\)/g)).toHaveLength(12);
+  });
+
+  it('FE-STUDIO-PHOTO-022: leaves the editor alone even when the flag is set', () => {
+    expect(drawShadowed('polaroid', false, true)).toContain(BLUR);
+  });
+
+  it('FE-STUDIO-PHOTO-023: drops the shadow of a corner tape in the flat export only', () => {
+    expect(drawShadowed('tape', true, false)).toContain('.3mm .6mm');
+    expect(drawShadowed('tape', true, true)).not.toContain('.3mm .6mm');
   });
 });

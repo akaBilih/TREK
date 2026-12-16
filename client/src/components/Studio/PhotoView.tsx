@@ -2,9 +2,9 @@ import { photoLookOf, type BookFrame, type BookPhotoElement, type BookShapeId, t
 import { useContext, type CSSProperties, type ReactNode } from 'react';
 
 import { fontStack } from './bookFonts';
-import { DeferPrintPhotos, PRINT_BOX_ATTR, PRINT_SRC_ATTR, photoSrc } from './bookRender';
+import { DeferPrintPhotos, FlatPrintShadows, PRINT_BOX_ATTR, PRINT_SRC_ATTR, photoSrc } from './bookRender';
 import { usePaintId } from './paint/usePaintId';
-import { pictureFilter, silhouetteShadows, svgFilterMatrices, zoomPlacement } from './photo/photoLook';
+import { pictureFilter, silhouetteShadows, steppedShadow, svgFilterMatrices, zoomPlacement } from './photo/photoLook';
 import { photoClip } from './shapeOutline';
 import { HOLED_SHAPES, SHAPE_PATHS, scalePath } from './shapes';
 
@@ -314,11 +314,10 @@ export function PhotoView({
   // A photograph lying on a page, rather than printed into it. Soft and low: a
   // hard shadow reads as a UI card, not as paper. The look's own cutout and
   // hard shadow join it when the frame's outline is a rectangle.
-  const soft = el.frameStyle === 'shadow' || el.frameStyle === 'polaroid' ? '0 1.2mm 3mm rgba(0,0,0,.22)' : null;
-  const boxShadows = [
-    ...(clipped && !card ? [] : silhouetteShadows(look.shadow, look.cutout)),
-    ...(soft ? [soft] : []),
-  ];
+  const flat = useContext(FlatPrintShadows) && print;
+  const lifted = el.frameStyle === 'shadow' || el.frameStyle === 'polaroid';
+  const soft = lifted ? (flat ? steppedShadow(0, 1.2, 3, '0, 0, 0', 0.22) : ['0 1.2mm 3mm rgba(0,0,0,.22)']) : [];
+  const boxShadows = [...(clipped && !card ? [] : silhouetteShadows(look.shadow, look.cutout)), ...soft];
 
   const picture = (
     <div
@@ -437,7 +436,7 @@ export function PhotoView({
                 width: `${round2(tapeW)}mm`,
                 height: `${round2(tapeH)}mm`,
                 background: 'rgba(236,228,206,.82)',
-                boxShadow: '0 .3mm .6mm rgba(0,0,0,.12)',
+                boxShadow: flat ? undefined : '0 .3mm .6mm rgba(0,0,0,.12)',
                 // Away from the corner on each side: anticlockwise on the left,
                 // clockwise on the right, so the pair reads as symmetric.
                 transform: `rotate(${dir * 45}deg)`,

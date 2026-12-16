@@ -141,3 +141,14 @@ describe('leaving', () => {
     expect(printed).not.toHaveBeenCalled()
   })
 })
+
+describe('flat shadows', () => {
+  it('starts off, and turns on when asked', () => {
+    open()
+    const button = () => screen.getByText('journey.studio.exportFlatShadows').closest('button')!
+    expect(button().getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(button())
+    expect(button().getAttribute('aria-pressed')).toBe('true')
+  })
+})
+

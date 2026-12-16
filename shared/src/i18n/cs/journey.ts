@@ -315,6 +315,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Zpracování',
   'journey.studio.exportMarks': 'Ořezové značky',
   'journey.studio.exportMarksHint': 'Přidá {bleed} mm spadávky na každou hranu a označí, kde se řeže',
+  'journey.studio.exportFlatShadows': 'Ploché stíny',
+  'journey.studio.exportFlatShadowsHint': 'Měkké stíny se kreslí jako naskládané ploché vrstvy, takže PDF neobsahuje masky rozostření. Rohové pásky o stín přijdou.',
   'journey.studio.exportNote': '{count} listů {width} × {height} mm. Prohlížeč z náhledu tisku udělá PDF.',
   'journey.studio.exportNote.one': '{count} list {width} × {height} mm. Prohlížeč z náhledu tisku udělá PDF.',
   'journey.studio.exportNote.few': '{count} listy {width} × {height} mm. Prohlížeč z náhledu tisku udělá PDF.',

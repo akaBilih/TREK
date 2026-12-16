@@ -7,6 +7,7 @@ import {
   pictureFilter,
   rgba,
   silhouetteShadows,
+  steppedShadow,
   svgFilterMatrices,
   warmthMatrix,
   zoomPlacement,
@@ -88,5 +89,19 @@ describe('photo look rendering', () => {
     expect(zoomPlacement(1, 0.5, 0.5)).toBeNull();
     expect(zoomPlacement(2, 0.5, 0.5)).toEqual({ size: '200%', transform: 'translate(-25%, -25%)' });
     expect(zoomPlacement(4, 0, 1)).toEqual({ size: '400%', transform: 'translate(0%, -75%)' });
+  });
+});
+
+describe('steppedShadow', () => {
+  it('FE-STUDIO-LOOK-008: lays the blur out as flat layers that add up to its strength and carry no blur', () => {
+    const layers = steppedShadow(0, 1.2, 3, '0, 0, 0', 0.22);
+    expect(layers).toHaveLength(12);
+    // Flat: the third length is the blur, and it is nil on every layer.
+    for (const layer of layers) expect(layer).toMatch(/^0mm 1\.2mm 0 -?[\d.]+mm rgba\(0, 0, 0, 0\.0183\)$/);
+    // From wide and faint to narrow, symmetric about the edge of the box.
+    const spreads = layers.map((l) => Number(/0 (-?[\d.]+)mm/.exec(l)![1]));
+    expect(spreads).toEqual([...spreads].sort((a, b) => b - a));
+    expect(spreads[0]).toBeCloseTo(-spreads[11], 2);
+    expect(spreads[0]).toBeCloseTo((1.732 * 3) / 2, 2);
   });
 });

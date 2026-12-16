@@ -323,6 +323,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': 'Отделка',
   'journey.studio.exportMarks': 'Метки реза',
   'journey.studio.exportMarksHint': 'Добавляет {bleed} мм вылета по каждому краю и отмечает линию реза',
+  'journey.studio.exportFlatShadows': 'Плоские тени',
+  'journey.studio.exportFlatShadowsHint': 'Мягкие тени рисуются стопкой плоских слоёв, поэтому в PDF нет масок размытия. У угловых лент тень убирается.',
   'journey.studio.exportNote': '{count} листа {width} × {height} мм. Браузер превращает предпросмотр печати в PDF.',
   'journey.studio.exportNote.one': '{count} лист {width} × {height} мм. Браузер превращает предпросмотр печати в PDF.',
   'journey.studio.exportNote.few': '{count} листа {width} × {height} мм. Браузер превращает предпросмотр печати в PDF.',

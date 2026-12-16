@@ -298,6 +298,8 @@ const journey: TranslationStrings = {
   'journey.studio.exportFinishing': '후가공',
   'journey.studio.exportMarks': '재단선',
   'journey.studio.exportMarksHint': '각 가장자리에 {bleed}mm 도련을 넣고 자를 위치를 표시합니다',
+  'journey.studio.exportFlatShadows': '평면 그림자',
+  'journey.studio.exportFlatShadowsHint': '부드러운 그림자를 평평한 레이어를 겹쳐 그려서 PDF에 흐림 마스크가 들어가지 않습니다. 모서리 테이프는 그림자가 사라집니다.',
   'journey.studio.exportNote': '{width} × {height}mm 용지 {count}장. 인쇄 화면은 브라우저가 PDF로 만듭니다.',
   'journey.studio.exportOpen': '인쇄 화면',
   'journey.studio.exportSave': 'PDF로 저장',

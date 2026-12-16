@@ -1,6 +1,6 @@
 import type { BookDocument } from '@trek/shared'
 import { SpreadView } from './SpreadView'
-import { DeferPrintPhotos } from './bookRender'
+import { DeferPrintPhotos, FlatPrintShadows } from './bookRender'
 import { MARK_LENGTH, MARK_WEIGHT, sheetBox, sheetsFor, type Sheet, type SheetMode, foliosOf } from './bookSheets'
 
 /**
@@ -20,12 +20,14 @@ import { MARK_LENGTH, MARK_WEIGHT, sheetBox, sheetsFor, type Sheet, type SheetMo
  * Nothing here changes where anything sits on the page.
  */
 export function BookSheetsView({
-  doc, mode, marks,
+  doc, mode, marks, flatShadows = false,
 }: {
   doc: BookDocument
   mode: SheetMode
   /** Crop marks, and the room around the bleed they need. */
   marks: boolean
+  /** Soft shadows drawn as flat layers, so the PDF holds no blur masks. */
+  flatShadows?: boolean
 }) {
   const sheets = sheetsFor(doc, mode)
 
@@ -37,6 +39,7 @@ export function BookSheetsView({
           sheet={sheet}
           doc={doc}
           marks={marks}
+          flatShadows={flatShadows}
           last={i === sheets.length - 1}
         />
       ))}
@@ -45,11 +48,12 @@ export function BookSheetsView({
 }
 
 function SheetView({
-  sheet, doc, marks, last,
+  sheet, doc, marks, flatShadows, last,
 }: {
   sheet: Sheet
   doc: BookDocument
   marks: boolean
+  flatShadows: boolean
   last: boolean
 }) {
   /*
@@ -106,6 +110,7 @@ function SheetView({
           }}
         >
           <DeferPrintPhotos.Provider value>
+            <FlatPrintShadows.Provider value={flatShadows}>
             <SpreadView
               spread={sheet.spread}
               page={doc.page}
@@ -113,6 +118,7 @@ function SheetView({
               big
               print
             />
+            </FlatPrintShadows.Provider>
           </DeferPrintPhotos.Provider>
         </div>
       </div>
