@@ -1,5 +1,14 @@
 /**
- * Baking a photo's look into its pixels before the book is printed.
+ * Baking a book's photos into print-sized pixels before the book is printed.
+ *
+ * Two things make the print dialog slow and the PDF enormous. A photo larger
+ * than the frame it prints in is decoded and embedded at its full size, and a
+ * book of hundreds of originals runs to gigabytes. And every photo with a look
+ * on it is rasterised by the browser at the page's resolution each time it
+ * lays the page out. Both are settled here, once, by drawing each photo to a
+ * canvas at the size its frame prints at (300 dpi), with its look applied.
+ *
+ * (What follows is about the look.)
  *
  * A filter on a picture (a preset, the adjustments, warmth, a duotone) makes
  * Chromium rasterise that picture at the page's resolution every time it lays
@@ -97,22 +106,45 @@ function toBlob(canvas: HTMLCanvasElement, type: string): Promise<Blob | null> {
   return new Promise((resolve) => canvas.toBlob(resolve, type, JPEG_QUALITY));
 }
 
-/**
- * Bake one picture. Resolves with the object URL it now shows, or null when it
- * was left as it was (the browser cannot apply the CSS filter, the pixels cannot
- * be read, or there was nothing to do).
- */
-async function bakeOne(img: HTMLImageElement, doc: Document, createCanvas: NonNullable<BakeOptions['createCanvas']>) {
+/** A photo already within 15% of its print size is left alone: re-encoding it would gain next to nothing. */
+const SHRINK_WORTH = 0.85;
+
+interface BakePlan {
+  css: string;
+  matrices: Matrix[];
+  w: number;
+  h: number;
+}
+
+/** What to do to this picture, or null when it needs nothing: no look on it and no bigger than it prints. */
+function planFor(img: HTMLImageElement, doc: Document): BakePlan | null {
   const { css, svgId } = splitFilter(img.style.filter);
   const matrices = svgId ? matricesOf(doc, svgId) : [];
-  if (!css && !matrices.length) return null;
-
   const natural = { w: img.naturalWidth, h: img.naturalHeight };
   const box = boxOf(img);
   const scale = box ? bakeScale(natural, box, img.style.objectFit) : 1;
-  const w = Math.max(1, Math.round(natural.w * scale));
-  const h = Math.max(1, Math.round(natural.h * scale));
+  if (!css && !matrices.length && scale > SHRINK_WORTH) return null;
+  return {
+    css,
+    matrices,
+    w: Math.max(1, Math.round(natural.w * scale)),
+    h: Math.max(1, Math.round(natural.h * scale)),
+  };
+}
 
+/** Whether any pixel is not fully opaque, so a sticker's transparency survives the re-encode. */
+function hasTransparency(data: Uint8ClampedArray): boolean {
+  for (let i = 3; i < data.length; i += 4) if (data[i] < 255) return true;
+  return false;
+}
+
+/**
+ * Bake one picture. Resolves with the object URL it now shows, or null when it
+ * was left as it was (the browser cannot apply the CSS filter, or there was
+ * nothing it could do).
+ */
+async function bakeOne(img: HTMLImageElement, plan: BakePlan, createCanvas: NonNullable<BakeOptions['createCanvas']>) {
+  const { css, matrices, w, h } = plan;
   const canvas = createCanvas(w, h);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return null;
@@ -121,15 +153,14 @@ async function bakeOne(img: HTMLImageElement, doc: Document, createCanvas: NonNu
     // A browser that ignores the property would hand back an unfiltered picture, so leave it to the CSS.
     if (ctx.filter === 'none') return null;
   }
+  ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(img, 0, 0, w, h);
   ctx.filter = 'none';
 
-  let translucent = false;
-  if (matrices.length) {
-    const pixels = ctx.getImageData(0, 0, w, h);
-    translucent = applyMatrices(pixels.data, matrices);
-    ctx.putImageData(pixels, 0, 0);
-  }
+  const pixels = ctx.getImageData(0, 0, w, h);
+  const translucent = matrices.length ? applyMatrices(pixels.data, matrices) : hasTransparency(pixels.data);
+  if (matrices.length) ctx.putImageData(pixels, 0, 0);
+
   const blob = await toBlob(canvas, translucent ? 'image/png' : 'image/jpeg');
   if (!blob) return null;
   const url = URL.createObjectURL(blob);
@@ -139,11 +170,11 @@ async function bakeOne(img: HTMLImageElement, doc: Document, createCanvas: NonNu
 }
 
 /**
- * Bake every filtered picture in the print document. Returns the object URLs it
- * made, for the caller to revoke when the view closes, and how many pictures
- * could not be baked and keep their CSS filter.
+ * Bake every photo in the print document that has a look or prints smaller than
+ * it is. Returns the object URLs it made, for the caller to revoke when the
+ * view closes, and how many pictures could not be baked and print as they were.
  */
-export async function bakePrintFilters(
+export async function bakePrintPhotos(
   doc: Document,
   options: BakeOptions = {}
 ): Promise<{ urls: string[]; skipped: number }> {
@@ -157,22 +188,23 @@ export async function bakePrintFilters(
       canvas.height = h;
       return canvas;
     });
-  const images = Array.from(doc.querySelectorAll('img')).filter(
-    (img) => img.style.filter && img.complete && img.naturalWidth > 0
-  );
+  const work = Array.from(doc.querySelectorAll('img'))
+    .filter((img) => img.complete && img.naturalWidth > 0)
+    .map((img) => ({ img, plan: planFor(img, doc) }))
+    .filter((item): item is { img: HTMLImageElement; plan: BakePlan } => item.plan !== null);
   const urls: string[] = [];
   let skipped = 0;
   let done = 0;
-  for (const img of images) {
+  for (const { img, plan } of work) {
     try {
-      const url = await bakeOne(img, doc, createCanvas);
+      const url = await bakeOne(img, plan, createCanvas);
       if (url) urls.push(url);
       else skipped++;
     } catch {
-      // Unreadable pixels (a tainted canvas) or no memory for this one: it prints with its CSS filter as before.
+      // Unreadable pixels (a tainted canvas) or no memory for this one: it prints as before.
       skipped++;
     }
-    options.onProgress?.(++done, images.length);
+    options.onProgress?.(++done, work.length);
     // One photo at a time, and let the page breathe between them.
     await new Promise((resolve) => setTimeout(resolve));
   }
