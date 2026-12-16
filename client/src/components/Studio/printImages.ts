@@ -43,6 +43,25 @@ function loadOne(img: HTMLImageElement, src: string, timeoutMs: number): Promise
   });
 }
 
+/**
+ * Whether a photo lands on the sheet it is drawn in.
+ *
+ * In page mode a double spread is drawn once for each of its two sheets, each
+ * showing half of it, so half the photos of every copy sit outside the sheet
+ * and print nothing. Loading them would fetch every original of the book twice
+ * for pictures nobody sees. A photo outside the sheet is left without a source,
+ * and one that cannot be measured (no sheet around it, nothing laid out) is
+ * loaded, to be on the safe side.
+ */
+function onItsSheet(img: Element): boolean {
+  const sheet = img.closest?.('.bx-sheet');
+  if (!sheet) return true;
+  const a = img.getBoundingClientRect();
+  const b = sheet.getBoundingClientRect();
+  if (!a.width && !a.height) return true;
+  return a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom;
+}
+
 /** What `loadPrintImages` reads off the print document, as `whenReady` does. */
 interface PrintDocument {
   querySelectorAll?: (selector: string) => ArrayLike<Element>;
@@ -52,7 +71,9 @@ interface PrintDocument {
 export async function loadPrintImages(doc: PrintDocument, options: PrintImageOptions = {}): Promise<void> {
   const concurrency = Math.max(1, options.concurrency ?? PRINT_IMAGES.concurrency);
   const timeoutMs = options.timeoutMs ?? PRINT_IMAGES.timeoutMs;
-  const images = Array.from(doc.querySelectorAll?.(`img[${PRINT_SRC_ATTR}]`) ?? []) as HTMLImageElement[];
+  const images = (Array.from(doc.querySelectorAll?.(`img[${PRINT_SRC_ATTR}]`) ?? []) as HTMLImageElement[]).filter(
+    onItsSheet
+  );
   const total = images.length;
   let next = 0;
   let done = 0;
