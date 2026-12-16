@@ -91,9 +91,44 @@ export function bakeScale(natural: { w: number; h: number }, boxMm: { w: number;
   return Number.isFinite(wanted) && wanted > 0 ? Math.min(1, wanted) : 1;
 }
 
-function boxOf(img: HTMLImageElement): { w: number; h: number } | null {
-  const [w, h] = (img.getAttribute(PRINT_BOX_ATTR) ?? '').split(' ').map(Number);
-  return w > 0 && h > 0 ? { w, h } : null;
+interface Placement {
+  /** The box the picture fills, in millimetres. */
+  w: number;
+  h: number;
+  zoom: number;
+  focalX: number;
+  focalY: number;
+}
+
+/** What PhotoView says about where the picture sits: box width and height, zoom, focal point. */
+function placementOf(img: HTMLImageElement): Placement | null {
+  const [w, h, zoom = 1, focalX = 0.5, focalY = 0.5] = (img.getAttribute(PRINT_BOX_ATTR) ?? '').split(' ').map(Number);
+  return w > 0 && h > 0 && zoom >= 1 ? { w, h, zoom, focalX, focalY } : null;
+}
+
+/**
+ * The part of a picture its frame actually shows, in the picture's own pixels.
+ *
+ * Under `object-fit: cover` the browser scales the picture to fill the zoomed
+ * box, slides it by the focal point, and shows one frame-sized window of it.
+ * Printing that makes the browser decode the whole picture and cut the window
+ * out again for every picture on every page, which is where most of a large
+ * book's print time went. Cut once here, the picture prints whole.
+ */
+export function visibleWindow(
+  natural: { w: number; h: number },
+  p: Placement
+): { x: number; y: number; w: number; h: number } {
+  const boxW = p.w * p.zoom;
+  const boxH = p.h * p.zoom;
+  const mmPerPixel = Math.max(boxW / natural.w, boxH / natural.h);
+  const offX = (boxW - natural.w * mmPerPixel) * p.focalX;
+  const offY = (boxH - natural.h * mmPerPixel) * p.focalY;
+  const w = Math.min(natural.w, p.w / mmPerPixel);
+  const h = Math.min(natural.h, p.h / mmPerPixel);
+  const x = ((p.zoom - 1) * p.focalX * p.w - offX) / mmPerPixel;
+  const y = ((p.zoom - 1) * p.focalY * p.h - offY) / mmPerPixel;
+  return { x: Math.min(Math.max(0, x), natural.w - w), y: Math.min(Math.max(0, y), natural.h - h), w, h };
 }
 
 export interface BakeOptions {
@@ -106,29 +141,42 @@ function toBlob(canvas: HTMLCanvasElement, type: string): Promise<Blob | null> {
   return new Promise((resolve) => canvas.toBlob(resolve, type, JPEG_QUALITY));
 }
 
-/** A photo already within 15% of its print size is left alone: re-encoding it would gain next to nothing. */
+/** A photo already within 15% of its print size, with nothing to cut, is left alone: re-encoding it would gain next to nothing. */
 const SHRINK_WORTH = 0.85;
 
 interface BakePlan {
   css: string;
   matrices: Matrix[];
+  /** The part of the picture to draw, in its own pixels. */
+  from: { x: number; y: number; w: number; h: number };
+  /** The canvas, and so the baked picture. */
   w: number;
   h: number;
+  /** Whether the crop is baked in and the picture should then fill its box as it is. */
+  cropped: boolean;
 }
 
-/** What to do to this picture, or null when it needs nothing: no look on it and no bigger than it prints. */
+/** What to do to this picture, or null when it needs nothing: no look on it, no crop to make and no bigger than it prints. */
 function planFor(img: HTMLImageElement, doc: Document): BakePlan | null {
   const { css, svgId } = splitFilter(img.style.filter);
   const matrices = svgId ? matricesOf(doc, svgId) : [];
   const natural = { w: img.naturalWidth, h: img.naturalHeight };
-  const box = boxOf(img);
-  const scale = box ? bakeScale(natural, box, img.style.objectFit) : 1;
-  if (!css && !matrices.length && scale > SHRINK_WORTH) return null;
+  const placement = placementOf(img);
+  const cropped = !!placement && img.style.objectFit === 'cover';
+  const from = placement && cropped ? visibleWindow(natural, placement) : { x: 0, y: 0, w: natural.w, h: natural.h };
+  const whole = from.w >= natural.w - 1 && from.h >= natural.h - 1;
+  const box = placement
+    ? { w: placement.w * (cropped ? 1 : placement.zoom), h: placement.h * (cropped ? 1 : placement.zoom) }
+    : null;
+  const scale = box ? bakeScale(from, box, img.style.objectFit) : 1;
+  if (!css && !matrices.length && whole && scale > SHRINK_WORTH) return null;
   return {
     css,
     matrices,
-    w: Math.max(1, Math.round(natural.w * scale)),
-    h: Math.max(1, Math.round(natural.h * scale)),
+    from,
+    cropped: cropped && !whole,
+    w: Math.max(1, Math.round(from.w * scale)),
+    h: Math.max(1, Math.round(from.h * scale)),
   };
 }
 
@@ -144,7 +192,7 @@ function hasTransparency(data: Uint8ClampedArray): boolean {
  * nothing it could do).
  */
 async function bakeOne(img: HTMLImageElement, plan: BakePlan, createCanvas: NonNullable<BakeOptions['createCanvas']>) {
-  const { css, matrices, w, h } = plan;
+  const { css, matrices, from, w, h } = plan;
   const canvas = createCanvas(w, h);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return null;
@@ -154,7 +202,7 @@ async function bakeOne(img: HTMLImageElement, plan: BakePlan, createCanvas: NonN
     if (ctx.filter === 'none') return null;
   }
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(img, 0, 0, w, h);
+  ctx.drawImage(img, from.x, from.y, from.w, from.h, 0, 0, w, h);
   ctx.filter = 'none';
 
   const pixels = ctx.getImageData(0, 0, w, h);
@@ -165,6 +213,10 @@ async function bakeOne(img: HTMLImageElement, plan: BakePlan, createCanvas: NonN
   if (!blob) return null;
   const url = URL.createObjectURL(blob);
   img.style.filter = '';
+  if (plan.cropped) {
+    // The crop is in the pixels now: fill the box with the whole picture, unzoomed and unmoved.
+    Object.assign(img.style, { objectFit: 'fill', objectPosition: '', width: '100%', height: '100%', transform: '' });
+  }
   img.src = url;
   return url;
 }
