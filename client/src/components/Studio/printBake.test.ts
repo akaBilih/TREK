@@ -6,7 +6,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { PRINT_BOX_ATTR } from './bookRender';
-import { applyMatrices, bakePrintPhotos, bakeScale, matricesOf, splitFilter } from './printBake';
+import { applyMatrices, bakePrintPhotos, bakeScale, matricesOf, splitFilter, visibleWindow } from './printBake';
 
 const GREY = '0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 1 0';
 
@@ -52,7 +52,7 @@ describe('bakeScale', () => {
 });
 
 /** A print document with one filtered photo and the SVG filter it points at. */
-function printDoc(filter: string, box = '100 100') {
+function printDoc(filter: string, box = '100 100 1 0.5 0.5') {
   const doc = document.implementation.createHTMLDocument('print');
   doc.body.innerHTML = `<svg><filter id="f-1"><feColorMatrix type="matrix" values="${GREY}"></feColorMatrix></filter></svg>
     <img ${PRINT_BOX_ATTR}="${box}" style="filter: ${filter}; object-fit: cover">
@@ -150,11 +150,56 @@ describe('bakePrintPhotos', () => {
     expect(fake.ctx.putImageData).not.toHaveBeenCalled();
   });
 
-  it('FE-STUDIO-PRINTBAKE-010 leaves a photo alone that is already no bigger than its frame needs', async () => {
-    const { doc, img } = printDoc('', '1000 1000');
+  it('FE-STUDIO-PRINTBAKE-010 leaves a photo alone that already fits its frame and needs no cut', async () => {
+    const { doc, img } = printDoc('', '2000 1000 1 0.5 0.5');
     const fake = fakeCanvas([10, 20, 30, 255]);
     const result = await bakePrintPhotos(doc, { createCanvas: fake.make });
     expect(result).toEqual({ urls: [], skipped: 0 });
     expect(img.getAttribute('src')).toBeNull();
+  });
+
+  it('FE-STUDIO-PRINTBAKE-011 cuts the visible crop out of the picture and has the frame show it whole', async () => {
+    Object.assign(URL, { createObjectURL: () => 'blob:cut', revokeObjectURL: vi.fn() });
+    const { doc, img } = printDoc('', '100 100 1 0.5 0.5');
+    Object.assign(img.style, {
+      width: '200%',
+      height: '200%',
+      transform: 'translate(-5%, -5%)',
+      objectPosition: '50% 50%',
+    });
+    const fake = fakeCanvas([10, 20, 30, 255]);
+    await bakePrintPhotos(doc, { createCanvas: fake.make });
+    // A 2:1 picture in a square box: the middle 3000 px of its width, all of its height.
+    expect(fake.ctx.drawImage).toHaveBeenCalledWith(
+      img,
+      1500,
+      0,
+      3000,
+      3000,
+      0,
+      0,
+      fake.canvas.width,
+      fake.canvas.height
+    );
+    expect(fake.canvas.width).toBe(fake.canvas.height);
+    expect(img.style.objectFit).toBe('fill');
+    expect(img.style.transform).toBe('');
+    expect(img.style.width).toBe('100%');
+  });
+});
+
+describe('visibleWindow', () => {
+  const natural = { w: 6000, h: 3000 };
+  const box = { w: 100, h: 100, zoom: 1, focalX: 0.5, focalY: 0.5 };
+
+  it('FE-STUDIO-PRINTBAKE-012 follows the focal point and the zoom, and stays inside the picture', () => {
+    expect(visibleWindow(natural, box)).toEqual({ x: 1500, y: 0, w: 3000, h: 3000 });
+    // Focal point at the left: the crop starts at the left edge.
+    expect(visibleWindow(natural, { ...box, focalX: 0 }).x).toBe(0);
+    // Twice the zoom shows half the window, from the corner the focal point names.
+    expect(visibleWindow(natural, { ...box, zoom: 2, focalX: 0, focalY: 0 })).toEqual({ x: 0, y: 0, w: 1500, h: 1500 });
+    const corner = visibleWindow(natural, { ...box, zoom: 2, focalX: 1, focalY: 1 });
+    expect(corner.x + corner.w).toBeCloseTo(6000, 3);
+    expect(corner.y + corner.h).toBeCloseTo(3000, 3);
   });
 });
